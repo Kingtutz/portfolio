@@ -1,1106 +1,796 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Charlie Thörnberg, developer in Malmö. Projects in web, data and hardware.">
-<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Charlie Thörnberg Portfolio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: a builder's spec sheet. Hero = statement + the DartEye camera-fusion diagram;
-   work = one featured project, then spec rows; toolbox; contact. */
-:root {
-  --bg: #eef1f3;
-  --surface: #f8fafb;
-  --fg: #16212b;
-  --muted: #56636f;
-  --line: #cfd6dc;
-  --accent: #b8621a;
-  --accent-soft: #f3e2d2;
-  --seg-a: #1d2a35;
-  --seg-b: #dfe5e9;
-  --ring-a: #a8452f;
-  --ring-b: #3f7a5a;
-  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f151b; --surface: #151e26; --fg: #dde5eb; --muted: #94a2ae; --line: #2a3742;
-    --accent: #eb9a52; --accent-soft: #33261a;
-    --seg-a: #0a0f14; --seg-b: #b9c3ca; --ring-a: #c25a42; --ring-b: #4f9670;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0f151b; --surface: #151e26; --fg: #dde5eb; --muted: #94a2ae; --line: #2a3742;
-  --accent: #eb9a52; --accent-soft: #33261a;
-  --seg-a: #0a0f14; --seg-b: #b9c3ca; --ring-a: #c25a42; --ring-b: #4f9670;
-  color-scheme: dark;
-}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Charlie Thörnberg Portfolio</title>
+  <meta name="description" content="Charlie Thörnberg is a developer in Malmö building web apps, data tools and hardware projects. Open to junior roles and freelance work.">
+  <meta name="theme-color" content="#eef1f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f151b" media="(prefers-color-scheme: dark)">
 
-* { box-sizing: border-box; }
-body {
-  background: var(--bg); color: var(--fg);
-  font-family: var(--font-body); font-size: 1rem; line-height: 1.6;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-.wrap { max-width: 1080px; margin: 0 auto; }
-a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.08; }
-p { margin: 0; }
-.label {
-  font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em;
-  text-transform: uppercase; color: var(--muted);
-}
+  <!-- Link previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Charlie Thörnberg Portfolio">
+  <meta property="og:description" content="Developer in Malmö. DartEye, a family calendar for the TV, a webshop, a trading bot and more.">
 
-/* top bar */
-.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
-  padding-block: 22px; border-bottom: 1px solid var(--line); }
-.handle { font-family: var(--font-mono); font-weight: 500; font-size: .95rem; }
-.top nav { display: flex; gap: 20px; flex-wrap: wrap; }
-.top nav a { color: var(--fg); text-decoration: none; font-size: .9rem; }
-.top nav a:hover { color: var(--accent); }
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-/* hero */
-.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding-block: 64px 56px; }
-.hero > * { min-width: 0; }
-.hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); font-weight: 800; letter-spacing: -.025em; }
-.hero h1 em { font-style: normal; color: var(--accent); }
-.hero .lede { margin-top: 22px; font-size: 1.15rem; color: var(--muted); max-width: 34em; }
-.hero .facts { margin-top: 30px; display: flex; gap: 28px; flex-wrap: wrap; }
-.fact b { display: block; font-family: var(--font-display); font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.fact span { font-size: .85rem; color: var(--muted); }
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
 
-figure.board { margin: 0; }
-figure.board svg { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
-figure.board figcaption { margin-top: 12px; font-family: var(--font-mono); font-size: .78rem; color: var(--muted); text-align: center; }
-.cam-line { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 520; stroke-dashoffset: 0;
-  animation: draw 1.1s ease-out both; }
-.cam-line:nth-of-type(2) { animation-delay: .25s; }
-.cam-line:nth-of-type(3) { animation-delay: .5s; }
-.cam-dot { fill: var(--accent); }
-.cam-text { fill: var(--muted); font-family: var(--font-mono); font-size: 15px; }
-.tip { fill: var(--bg); stroke: var(--accent); stroke-width: 3; }
-@keyframes draw { from { stroke-dashoffset: 520; } to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) { .cam-line { animation: none; } }
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/project.css">
 
-/* sections */
-section { padding-block: 56px; border-top: 1px solid var(--line); }
-.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
-.sec-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -.015em; }
-
-/* featured */
-.featured { background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
-  display: grid; grid-template-columns: 1.3fr 1fr; }
-.featured > * { min-width: 0; }
-.featured .body { padding: 36px; display: flex; flex-direction: column; gap: 18px; }
-.featured h3 { font-size: 2rem; font-weight: 800; }
-.featured .side { border-left: 1px solid var(--line); padding: 36px; display: flex; flex-direction: column; gap: 22px; }
-.tagline { font-size: 1.1rem; }
-ul.points { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; color: var(--fg); }
-ul.points li::marker { color: var(--accent); }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { font-family: var(--font-mono); font-size: .75rem; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
-.cta { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 10px 18px; border-radius: 4px;
-  background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; }
-.cta:hover { filter: brightness(1.08); }
-
-/* measurements table */
-.measure { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.measure th, .measure td { text-align: left; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
-.measure th { font-weight: 400; color: var(--muted); }
-.measure td { font-family: var(--font-mono); text-align: right; }
-.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin-top: 6px; }
-.bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
-.note { font-size: .82rem; color: var(--muted); }
-
-/* project rows */
-.rows { display: grid; gap: 0; margin-top: 40px; }
-.row { display: grid; grid-template-columns: 220px 1fr 240px; gap: 32px; padding-block: 30px; border-top: 1px solid var(--line); }
-.row:first-child { border-top: 0; }
-.row > * { min-width: 0; }
-.row h3 { font-size: 1.45rem; font-weight: 700; }
-.row .kind { margin-top: 6px; }
-.row .desc { display: grid; gap: 12px; }
-.row .desc p { max-width: 62ch; }
-.spec { display: grid; gap: 10px; align-content: start; }
-.spec div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--line); padding-bottom: 6px; font-size: .88rem; }
-.spec dt { color: var(--muted); }
-.spec dd { margin: 0; font-family: var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; }
-
-/* toolbox */
-.tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
-.tools > div { min-width: 0; display: grid; gap: 10px; align-content: start; }
-.tools h3 { font-size: 1.05rem; font-weight: 700; }
-.tools p { color: var(--muted); font-size: .92rem; }
-
-/* how I work */
-.habits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-.habits > div { min-width: 0; display: grid; gap: 8px; align-content: start; }
-.habits h3 { font-size: 1.1rem; font-weight: 700; }
-.habits p { color: var(--muted); font-size: .95rem; }
-
-/* contact */
-.contact { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
-.contact h2 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.02em; max-width: 16em; }
-.contact .links { display: grid; gap: 8px; font-family: var(--font-mono); font-size: .95rem; }
-.contact-intro { display: grid; gap: 12px; }
-.contact-intro p { color: var(--muted); }
-.email-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.email { user-select: all; overflow-wrap: anywhere; }
-.copy { font: 500 .8rem var(--font-mono); padding: 5px 12px; border-radius: 4px; cursor: pointer;
-  border: 1px solid var(--accent); background: transparent; color: var(--accent); }
-.copy:hover { background: var(--accent-soft); }
-.copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-/* about */
-.about { display: grid; grid-template-columns: 300px 1fr; gap: 48px; }
-.about > * { min-width: 0; }
-.about h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -.015em; margin-bottom: 24px; }
-.bio { display: grid; gap: 16px; font-size: 1.08rem; max-width: 62ch; align-content: start; }
-@media (max-width: 900px) { .about { grid-template-columns: 1fr; gap: 24px; } }
-/* clickable projects */
-.case-link { color: inherit; text-decoration: none; }
-.case-link:hover { color: var(--accent); }
-.case-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-.more { font-weight: 600; text-decoration: none; justify-self: start; align-self: flex-start; display: inline-flex; gap: 6px; }
-.more:hover { text-decoration: underline; }
-.more span { transition: transform .15s ease; }
-.more:hover span { transform: translateX(3px); }
-.cta-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-.cta-row .more { align-self: center; }
-
-/* case study view */
-.case { padding-block: 40px 24px; display: grid; gap: 40px; }
-.back { font-weight: 500; text-decoration: none; justify-self: start; display: inline-flex; gap: 8px; }
-.back:hover { text-decoration: underline; }
-.case-head { display: grid; gap: 18px; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
-.case-head h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; letter-spacing: -.025em; }
-.case-head h1:focus { outline: none; }
-.case-lede { font-size: 1.2rem; color: var(--muted); max-width: 40em; }
-.case-actions { display: flex; gap: 16px; flex-wrap: wrap; }
-.case-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 8px 0 0;
-  border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
-.case-facts > div { padding: 14px 18px; border-left: 1px solid var(--line); min-width: 0; }
-.case-facts > div:first-child { border-left: 0; }
-.case-facts dt { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.case-facts dd { margin: 4px 0 0; font-weight: 600; }
-.case-body { display: grid; gap: 48px; max-width: 760px; }
-.case-body section { border-top: 0; padding-block: 0; display: grid; gap: 16px; }
-.case-body section > p { max-width: 65ch; }
-.case-body h2 { font-size: 1.6rem; font-weight: 700; letter-spacing: -.01em; }
-.case-body code { font-family: var(--font-mono); font-size: .88em; }
-ol.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: step; }
-ol.flow li { counter-increment: step; display: grid; grid-template-columns: 44px 160px 1fr; gap: 16px; align-items: baseline;
-  padding-block: 14px; border-top: 1px solid var(--line); }
-ol.flow li:last-child { border-bottom: 1px solid var(--line); }
-ol.flow li::before { content: counter(step, decimal-leading-zero); font-family: var(--font-mono); font-size: .85rem; color: var(--accent); }
-ol.flow b { font-family: var(--font-display); font-size: 1.05rem; }
-ol.flow span { color: var(--muted); }
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
-.ctable { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 520px; }
-.ctable th, .ctable td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.ctable thead th { background: var(--surface); font-family: var(--font-mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
-.ctable tbody tr:last-child td { border-bottom: 0; }
-.feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 32px; }
-.feature-grid > div { min-width: 0; display: grid; gap: 6px; align-content: start; }
-.feature-grid h3 { font-size: 1.05rem; font-weight: 700; }
-.feature-grid p { color: var(--muted); font-size: .95rem; }
-.case-nav { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 28px; border-top: 1px solid var(--line); }
-.case-nav a { text-decoration: none; display: grid; gap: 2px; min-width: 0; }
-.case-nav a:last-child { text-align: right; margin-left: auto; }
-.case-nav a b { font-family: var(--font-display); font-size: 1.3rem; color: var(--fg); }
-.case-nav a:hover b { color: var(--accent); }
-@media (max-width: 700px) {
-  .case-facts { grid-template-columns: repeat(2, 1fr); }
-  .case-facts > div:nth-child(3) { border-left: 0; }
-  .case-facts > div:nth-child(n+3) { border-top: 1px solid var(--line); }
-  ol.flow li { grid-template-columns: 36px 1fr; gap: 4px 12px; }
-  ol.flow li span { grid-column: 2; }
-  .feature-grid { grid-template-columns: 1fr; }
-}
-.shot { margin: 0; display: grid; gap: 10px; }
-.shot img { display: block; width: 100%; height: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
-.shot-tall img { max-width: 460px; }
-.shot figcaption { font-size: .85rem; color: var(--muted); max-width: 65ch; }
-footer { padding-block: 28px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
-
-@media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; gap: 36px; padding-block: 44px; }
-  .featured { grid-template-columns: 1fr; }
-  .featured .side { border-left: 0; border-top: 1px solid var(--line); }
-  .row { grid-template-columns: 1fr; gap: 16px; }
-  .tools { grid-template-columns: repeat(2, 1fr); }
-  .habits { grid-template-columns: 1fr; }
-}
-@media (max-width: 480px) {
-  .featured .body, .featured .side { padding: 24px; }
-  .tools { grid-template-columns: 1fr; }
-  .top nav { gap: 14px; }
-}
-</style>
-
+  <!-- Scripts (deferred, so they run after the page is parsed) -->
+  <script src="js/dartboard.js" defer></script>
+  <script src="js/projects.js" defer></script>
+  <script src="js/contact.js" defer></script>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <span class="handle">Charlie Thörnberg</span>
-    <nav aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#toolbox">Toolbox</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <main id="home">
-  <div class="hero">
-    <div>
-      <p class="label">Charlie Thörnberg · Developer in Malmö</p>
-      <h1 style="margin-top:14px">I build software that has to work in the <em>real world</em>.</h1>
-      <p class="lede">A camera that scores darts to the millimetre. A family calendar that runs our TV. A trading bot that backtests before it touches money. A webshop with 49 tests behind its checkout. I like projects where the hard part is getting the details right.</p>
-      <div class="facts">
-        <div class="fact"><b>7</b><span>projects shipped</span></div>
-        <div class="fact"><b>4</b><span>languages: JS/TS, Python, SQL, C++</span></div>
-        <div class="fact"><b>1.2&nbsp;mm</b><span>DartEye median error</span></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="site-name" href="#home">Charlie Thörnberg</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#toolbox">Toolbox</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div id="home">
+        <div class="hero">
+          <div>
+            <p class="label">Charlie Thörnberg · Developer in Malmö</p>
+            <h1 class="hero-title">I build software that has to work in the <em>real world</em>.</h1>
+            <p class="hero-lede">A camera that scores darts to the millimetre. A family calendar that runs our TV. A trading bot that backtests before it touches money. A webshop with 49 tests behind its checkout. I like projects where the hard part is getting the details right.</p>
+            <div class="facts">
+              <div class="fact"><b>7</b><span>projects shipped</span></div>
+              <div class="fact"><b>4</b><span>languages: JS/TS, Python, SQL, C++</span></div>
+              <div class="fact"><b>1.2&nbsp;mm</b><span>DartEye median error</span></div>
+            </div>
+          </div>
+          <figure class="board">
+            <svg id="dartboard" viewBox="-240 -240 480 480" role="img" aria-label="Dartboard with three camera sight lines crossing at the dart tip"></svg>
+            <figcaption>DartEye: each camera sees a line. They cross at the tip.</figcaption>
+          </figure>
+        </div>
+
+        <section class="section" id="about">
+          <div class="about">
+            <div>
+              <h2 class="section-title">About</h2>
+              <dl class="spec">
+                <div><dt>Based in</dt><dd>Malmö</dd></div>
+                <div><dt>Studying</dt><dd>Grit Academy</dd></div>
+                <div><dt>Day job</dt><dd>Sous chef, Quan</dd></div>
+                <div><dt>Open to</dt><dd>Junior roles, freelance</dd></div>
+              </dl>
+            </div>
+            <div class="bio">
+              <p>I'm Charlie Thörnberg, a developer based in Malmö. I study at Grit Academy and build projects on the side that range from web apps to computer vision and embedded hardware.</p>
+              <p>I also work as a sous chef at Quan. A busy kitchen teaches you to plan ahead, stay calm under pressure and check every plate before it leaves the pass. I bring the same habits to code: plan the structure, test it properly and get the details right.</p>
+              <p>I'm looking for a junior developer role, and I take on freelance projects.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="work">
+          <div class="section-head">
+            <h2 class="section-title">Selected work</h2>
+            <span class="label">2026</span>
+          </div>
+
+          <article class="featured">
+            <div class="featured-body">
+              <span class="label">Computer vision · Browser app · Live</span>
+              <h3 class="featured-title"><a class="project-link" href="#darteye">DartEye</a></h3>
+              <p class="featured-tagline">Automatic scoring for a steel-tip dartboard with one camera, an iPad and a TV. Runs in Safari with no install, no server and no account.</p>
+              <ul class="points">
+                <li>Spots each new dart, finds the tip and works out the score from a single webcam.</li>
+                <li>Auto-align finds the board in the picture and calibrates itself to about 1&nbsp;mm.</li>
+                <li>Add phones as extra cameras by scanning a QR code. They run detection themselves and send only the dart position, peer to peer.</li>
+                <li>Fuses every camera's view and votes out the odd one when a shadow or the wrong end of the dart fools a camera.</li>
+                <li>12 game modes for 1–8 players, from X01 and Cricket to a co-op Asteroid game, with a caller voice and checkout hints.</li>
+              </ul>
+              <div class="chips">
+                <span class="chip">Vanilla JS</span><span class="chip">Canvas</span><span class="chip">getUserMedia</span>
+                <span class="chip">PeerJS / WebRTC</span><span class="chip">No build step</span>
+              </div>
+              <div class="cta-row"><a class="cta" href="https://kingtutz.github.io/darteye/">Play DartEye ↗</a><a class="more" href="#darteye">How it works <span aria-hidden="true">→</span></a></div>
+            </div>
+            <div class="featured-side">
+              <span class="label">Simulator test · 30 darts</span>
+              <table class="measure">
+                <tbody>
+                  <tr>
+                    <th scope="row">1 camera, scored correctly
+                      <div class="bar"><i style="--fill: 88%"></i></div></th>
+                    <td>26–27 / 30</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">3 cameras, scored correctly
+                      <div class="bar"><i style="--fill: 96.7%"></i></div></th>
+                    <td>29 / 30</td>
+                  </tr>
+                  <tr><th scope="row">Median tip error, 3 cameras</th><td>1.2 mm</td></tr>
+                  <tr><th scope="row">Worst tip error, 3 cameras</th><td>2.4 mm</td></tr>
+                </tbody>
+              </table>
+              <p class="note">Measured with the built-in simulator, which renders a board and throws virtual darts from three camera angles, so detection can be tested without hardware.</p>
+            </div>
+          </article>
+
+          <div class="project-list">
+            <article class="project">
+              <div>
+                <h3 class="project-title"><a class="project-link" href="#mist">Mist</a></h3>
+                <p class="label project-kind">Website · Cocktail bar</p>
+              </div>
+              <div class="project-desc">
+                <p>A moody one-page site for a cocktail bar: hero, intro, a weekly tasting event, tabbed drinks menu, opening hours and booking. Staff can edit the menu themselves from a password-protected admin page, and the public page refreshes the moment they save.</p>
+                <div class="chips">
+                  <span class="chip">Next.js</span><span class="chip">Server Actions</span><span class="chip">TypeScript</span>
+                  <span class="chip">httpOnly sessions</span>
+                </div>
+                <a class="more" href="#mist">Read the full story <span aria-hidden="true">→</span></a>
+              </div>
+              <dl class="spec">
+                <div><dt>Menu tabs</dt><dd>editable</dd></div>
+                <div><dt>Admin session</dt><dd>30 days</dd></div>
+                <div><dt>Cache</dt><dd>tag-revalidated</dd></div>
+              </dl>
+            </article>
+
+            <article class="project">
+              <div>
+                <h3 class="project-title"><a class="project-link" href="#family-calendar">Family Calendar</a></h3>
+                <p class="label project-kind">Home app · Python + Chromecast</p>
+              </div>
+              <div class="project-desc">
+                <p>A shared family calendar that runs on an old Chromecast in our home. The TV shows the clock, the weather and the coming week, with one row per family member. Everyone adds things from their phone, and the TV updates on its own.</p>
+                <p>You type events the way you'd say them, like "Football Tuesday 17:30 every week", and a parser turns that into a recurring event, with a preview of what it understood. It syncs Google and iCloud calendars and Google Tasks, so "Hey Google, remind me…" lands on the TV.</p>
+                <p>It grew with the family: a photo slideshow guests can add to by QR code (after approval), a party mode with games, teams and live scores, live football scores with the TV in the team's colours, an elf camera for Christmas, chores with stars, electricity prices and bus times. Every feature can be switched off.</p>
+                <div class="chips">
+                  <span class="chip">Python stdlib server</span><span class="chip">pychromecast</span><span class="chip">Vanilla JS</span>
+                  <span class="chip">Google APIs</span><span class="chip">iCal</span><span class="chip">PIN auth</span>
+                </div>
+                <a class="more" href="#family-calendar">Read the full story <span aria-hidden="true">→</span></a>
+              </div>
+              <dl class="spec">
+                <div><dt>Code</dt><dd>~12,000 lines</dd></div>
+                <div><dt>Leagues searched</dt><dd>~50</dd></div>
+                <div><dt>Calendar sync</dt><dd>every 10 min</dd></div>
+                <div><dt>Daily backups kept</dt><dd>14</dd></div>
+                <div><dt>PIN lockout</dt><dd>after 5 tries</dd></div>
+              </dl>
+            </article>
+
+            <article class="project">
+              <div>
+                <h3 class="project-title"><a class="project-link" href="#hyllan">Hyllan</a></h3>
+                <p class="label project-kind">Webshop · Final project, JavaScript 3</p>
+              </div>
+              <div class="project-desc">
+                <p>A webshop with search, filters and sorting that live in the URL, a cart that survives reloads, and a simulated checkout. The server never trusts the client: the order is re-validated with the same Zod schema and priced again from the API before it is confirmed.</p>
+                <p>Totals are counted in cents so 0.1 + 0.2 never shows up on a receipt. Built for keyboard and screen-reader use, with live regions, focus handling and WCAG AA contrast.</p>
+                <div class="chips">
+                  <span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span>
+                  <span class="chip">TanStack Query</span><span class="chip">React Hook Form + Zod</span><span class="chip">Vitest</span>
+                </div>
+                <a class="more" href="#hyllan">Read the full story <span aria-hidden="true">→</span></a>
+              </div>
+              <dl class="spec">
+                <div><dt>Tests</dt><dd>49 in 9 files</dd></div>
+                <div><dt>Products</dt><dd>~194</dd></div>
+                <div><dt>API error types</dt><dd>5</dd></div>
+                <div><dt>Touch targets</dt><dd>≥ 44 × 44 px</dd></div>
+              </dl>
+            </article>
+
+            <article class="project">
+              <div>
+                <h3 class="project-title"><a class="project-link" href="#trading-bot">Trading Bot</a></h3>
+                <p class="label project-kind">Algorithmic trading · Python</p>
+              </div>
+              <div class="project-desc">
+                <p>An algorithmic trading bot for Alpaca, built to be backtested on history and run on paper money before any real capital is at risk. Three strategies share one interface: SMA crossover, Bollinger mean-reversion, and mean-reversion that only trades in an uptrend.</p>
+                <p>A day-by-day backtest engine with stop-loss and volatility-targeted sizing, parameter sweeps ranked by Sharpe ratio, scheduled daily runs plus an hourly stop-loss check, and a Flask dashboard for positions, equity and the watchlist.</p>
+                <div class="chips">
+                  <span class="chip">Python</span><span class="chip">pandas</span><span class="chip">alpaca-py</span>
+                  <span class="chip">Flask</span><span class="chip">matplotlib</span><span class="chip">pytest</span>
+                </div>
+                <a class="more" href="#trading-bot">Read the full story <span aria-hidden="true">→</span></a>
+              </div>
+              <dl class="spec">
+                <div><dt>Strategies</dt><dd>3</dd></div>
+                <div><dt>Swept across</dt><dd>8 stocks, 5 yrs</dd></div>
+                <div><dt>Volatility target</dt><dd>15 % / yr</dd></div>
+                <div><dt>Stop-loss check</dt><dd>hourly</dd></div>
+              </dl>
+            </article>
+
+            <article class="project">
+              <div>
+                <h3 class="project-title"><a class="project-link" href="#filmrecension">FilmRecension</a></h3>
+                <p class="label project-kind">REST API · Node.js</p>
+              </div>
+              <div class="project-desc">
+                <p>The backend for a movie review site. Anyone can browse movies and read reviews; signed-in users write one review per movie, edit only their own, and keep a watchlist.</p>
+                <p>Security is designed in: bcrypt-hashed passwords, JWT auth where the user id only ever comes from the verified token, parameterized SQL everywhere, ownership checks that return 403, and models that can never leak a password hash.</p>
+                <div class="chips">
+                  <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">MySQL</span>
+                  <span class="chip">JWT</span><span class="chip">bcrypt</span>
+                </div>
+                <a class="more" href="#filmrecension">Read the full story <span aria-hidden="true">→</span></a>
+              </div>
+              <dl class="spec">
+                <div><dt>Endpoints</dt><dd>11</dd></div>
+                <div><dt>Tables</dt><dd>4</dd></div>
+                <div><dt>Status codes handled</dt><dd>8</dd></div>
+                <div><dt>Rating scale</dt><dd>1–10</dd></div>
+              </dl>
+            </article>
+
+            <article class="project">
+              <div>
+                <h3 class="project-title"><a class="project-link" href="#desktop-companion">Desktop Companion</a></h3>
+                <p class="label project-kind">Embedded · ESP32-S3</p>
+              </div>
+              <div class="project-desc">
+                <p>A round AMOLED display on my desk, driven by my PC over one USB-C cable. Swipe between system stats, now playing (with tap to pause), and the latest commit and CI status of a GitHub repo.</p>
+                <p>The firmware is ESP-IDF with LVGL v9; a Python host streams JSON lines over the chip's native USB serial. It starts hidden at logon and reconnects on its own when the board is unplugged.</p>
+                <div class="chips">
+                  <span class="chip">C++</span><span class="chip">ESP-IDF</span><span class="chip">LVGL 9</span>
+                  <span class="chip">Python</span><span class="chip">Serial protocol</span>
+                </div>
+                <a class="more" href="#desktop-companion">Read the full story <span aria-hidden="true">→</span></a>
+              </div>
+              <dl class="spec">
+                <div><dt>Display</dt><dd>1.32″ round AMOLED</dd></div>
+                <div><dt>Working pages</dt><dd>3</dd></div>
+                <div><dt>Link</dt><dd>USB Serial/JTAG</dd></div>
+                <div><dt>Reconnect</dt><dd>every 2 s</dd></div>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="toolbox">
+          <div class="section-head"><h2 class="section-title">Toolbox</h2><span class="label">What the projects above are made of</span></div>
+          <div class="card-grid card-grid--four">
+            <div>
+              <h3>Frontend</h3>
+              <p>React 19, Next.js App Router, TypeScript, TanStack Query, React Hook Form, CSS Modules, plain HTML/CSS/JS and Canvas when a framework would get in the way.</p>
+            </div>
+            <div>
+              <h3>Backend</h3>
+              <p>Node.js and Express, Next.js Server Actions, Flask, MySQL, REST design, JWT and bcrypt auth, Zod validation on both sides of the wire.</p>
+            </div>
+            <div>
+              <h3>Data &amp; Python</h3>
+              <p>pandas and numpy, backtesting and parameter sweeps, matplotlib, broker APIs (Alpaca, IBKR), scheduled jobs on Windows.</p>
+            </div>
+            <div>
+              <h3>Hardware &amp; testing</h3>
+              <p>ESP-IDF, LVGL, serial protocols, computer vision in the browser. Vitest, React Testing Library and pytest.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head"><h2 class="section-title">How I work</h2></div>
+          <div class="card-grid">
+            <div>
+              <h3>Test without the hardware</h3>
+              <p>DartEye ships with a simulator that throws virtual darts from three angles. Hyllan's tests mock every API call. I want to know a thing works before it meets the real world.</p>
+            </div>
+            <div>
+              <h3>Never trust the client</h3>
+              <p>Prices are recalculated on the server, user ids come from the verified token, and SQL is always parameterized. Security is part of the design, not a pass at the end.</p>
+            </div>
+            <div>
+              <h3>Write down the decisions</h3>
+              <p>Every README explains why: why PUT instead of PATCH, why the catalog filters locally, why the bot trades paper money first. The trade-offs are part of the work.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="contact">
+          <div class="contact">
+            <div class="contact-intro">
+              <h2 class="contact-title">Have a project with tricky details? Let's talk.</h2>
+              <p>Open to junior developer roles and freelance work.</p>
+            </div>
+            <div class="contact-links">
+              <div class="email-row">
+                <span id="email" class="email">challe-1992@hotmail.com</span>
+                <button type="button" id="copy-email" class="button-small">Copy</button>
+              </div>
+              <a href="https://github.com/Kingtutz">github.com/Kingtutz ↗</a>
+              <a href="https://kingtutz.github.io/darteye/">kingtutz.github.io/darteye ↗</a>
+            </div>
+          </div>
+        </section>
+
       </div>
-    </div>
-    <figure class="board">
-      <svg id="board" viewBox="-240 -240 480 480" role="img" aria-label="Dartboard with three camera sight lines crossing at the dart tip"></svg>
-      <figcaption>DartEye: each camera sees a line. They cross at the tip.</figcaption>
-    </figure>
+
+      <div id="projects" hidden>
+
+        <article class="case" id="case-darteye" data-case="darteye" data-title="DartEye" hidden>
+          <a class="back" href="#work"><span aria-hidden="true">←</span> All projects</a>
+          <header class="case-head">
+            <span class="label">Computer vision · Browser app · Live</span>
+            <h1>DartEye</h1>
+            <p class="case-lede">Automatic scoring for a steel-tip dartboard with one camera, an iPad and a TV. It runs in Safari, so there's nothing to install, no server and no account.</p>
+            <div class="case-actions">
+              <a class="cta" href="https://kingtutz.github.io/darteye/">Play DartEye ↗</a>
+            </div>
+            <dl class="case-facts">
+              <div><dt>Built with</dt><dd>HTML, CSS, JavaScript</dd></div>
+              <div><dt>Dependencies</dt><dd>None (PeerJS on demand)</dd></div>
+              <div><dt>Runs on</dt><dd>iPad, PC, Mac, phones</dd></div>
+              <div><dt>Players</dt><dd>1–8</dd></div>
+            </dl>
+          </header>
+          <figure class="shot">
+            <img src="img/darteye.jpg" width="1440" height="900" alt="DartEye scoreboard for a 501 game next to the drawn dartboard" loading="lazy">
+            <figcaption>The game screen: scoreboard on the left, the board on the right. On the TV, the board can be a straightened photo of your own board.</figcaption>
+          </figure>
+          <div class="case-body">
+            <section>
+              <h2>The problem</h2>
+              <p>Electronic dartboards score automatically, but steel-tip boards don't, and the camera systems that do it usually cost a lot and need special hardware. I wanted a scorer that works with a regular board and the devices we already had: an iPad, a cheap webcam and the TV.</p>
+            </section>
+            <section>
+              <h2>How a dart gets scored</h2>
+              <ol class="flow">
+                <li><b>Auto-align</b><span>Finds the board in the camera picture and calibrates the view to about 1&nbsp;mm.</span></li>
+                <li><b>Detect</b><span>Compares each frame with the empty board to spot a new dart.</span></li>
+                <li><b>Find the line</b><span>Works out the dart's line and where its tip is.</span></li>
+                <li><b>Fuse</b><span>Combines every camera's line into one position and votes out the odd one.</span></li>
+                <li><b>Score</b><span>Maps the position onto the board geometry and updates the game.</span></li>
+              </ol>
+            </section>
+            <section>
+              <h2>More cameras, more accuracy</h2>
+              <p>Each camera sees a dart as a line. Mapped onto the board, that line runs through the tip, so lines from cameras at different angles cross at the tip. When cameras disagree, for example because one picked the wrong end of the dart or saw a shadow, a vote throws out the odd one.</p>
+              <p>Safari on an iPad can only run one camera at a time, so extra angles come from phones. You scan a QR code, stand the phone up and tap Auto-align. The phone runs detection itself and sends only the dart's position over a direct peer-to-peer connection, not video.</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Setup (simulator, 30 darts)</th><th>Scored correctly</th><th>Median error</th><th>Worst error</th></tr></thead>
+                  <tbody>
+                    <tr><td>1 camera</td><td>26–27</td><td>–</td><td>occasional big misses</td></tr>
+                    <tr><td>3 cameras</td><td>29</td><td>1.2 mm</td><td>2.4 mm</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+            <section>
+              <h2>Games</h2>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Classic</th><th>Practice</th><th>Arcade</th></tr></thead>
+                  <tbody>
+                    <tr><td>X01 (301/501/701, double in/out)</td><td>Bob's 27</td><td>Zombie Shooter</td></tr>
+                    <tr><td>Cricket (standard, random, hidden)</td><td>121</td><td>Asteroid (co-op)</td></tr>
+                    <tr><td>Around the Clock</td><td>Checkout Streak</td><td>Lumberjack</td></tr>
+                    <tr><td>Shanghai</td><td>Power Scoring</td><td></td></tr>
+                    <tr><td>Killer</td><td></td><td></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>A caller voice announces scores, checkout suggestions highlight the target on the board, and stats track averages and marks per round. If a dart is read wrong, you tap it and then tap where it really landed. Undo works across turns.</p>
+            </section>
+            <section>
+              <h2>Decisions I made</h2>
+              <ul class="points">
+                <li><b>No build step and no dependencies.</b> Plain scripts loaded in order keep it easy to host on GitHub Pages and to open on any device.</li>
+                <li><b>A built-in simulator.</b> It renders a board and throws virtual darts from three angles, so I can test detection, alignment and fusion without a board or cameras.</li>
+                <li><b>Phones send positions, not video.</b> That keeps the connection light enough for home Wi-Fi.</li>
+                <li><b>New games are one entry.</b> Adding a mode to a single list makes it show up in the game picker automatically.</li>
+              </ul>
+            </section>
+          </div>
+          <nav class="case-nav" aria-label="More projects"></nav>
+        </article>
+
+        <article class="case" id="case-mist" data-case="mist" data-title="Mist" hidden>
+          <a class="back" href="#work"><span aria-hidden="true">←</span> All projects</a>
+          <header class="case-head">
+            <span class="label">Website · Cocktail bar</span>
+            <h1>Mist</h1>
+            <p class="case-lede">A one-page website for a cocktail bar, with a menu the staff can edit themselves.</p>
+            <dl class="case-facts">
+              <div><dt>Framework</dt><dd>Next.js</dd></div>
+              <div><dt>Language</dt><dd>TypeScript</dd></div>
+              <div><dt>Admin</dt><dd>Password login</dd></div>
+              <div><dt>Content</dt><dd>One editable file</dd></div>
+            </dl>
+          </header>
+          <figure class="shot">
+            <img src="img/mist.jpg" width="1440" height="830" alt="Mist home page with the vertical MIST logo over a drifting green fog" loading="lazy">
+            <figcaption>The opening screen, with the logo over a slow, drifting fog.</figcaption>
+          </figure>
+          <div class="case-body">
+            <section>
+              <h2>The site</h2>
+              <p>A dark, moody page that matches a cocktail bar: a hero, a short intro, a weekly tasting evening with a four-drink menu, a tabbed drinks menu with signatures and classics, opening hours and booking. All the text lives in one file, so it's easy to change without touching the layout.</p>
+            </section>
+            <section>
+              <h2>Editing the menu</h2>
+              <ol class="flow">
+                <li><b>Log in</b><span>Staff open the admin page and enter the password.</span></li>
+                <li><b>Session</b><span>The server sets a secure, httpOnly cookie that lasts 30 days.</span></li>
+                <li><b>Edit</b><span>They add, change or remove drinks, sections and prices in a menu editor.</span></li>
+                <li><b>Save</b><span>A Server Action checks the session, cleans the input and saves the menu.</span></li>
+                <li><b>Go live</b><span>The cached menu is refreshed straight away, so the public page shows the change.</span></li>
+              </ol>
+            </section>
+            <section>
+              <h2>Decisions I made</h2>
+              <ul class="points">
+                <li><b>Server Actions instead of a separate API.</b> Saving happens on the server, so the browser never decides what gets stored.</li>
+                <li><b>The password lives on the server.</b> If it isn't set, the admin page says so instead of letting anyone in.</li>
+                <li><b>Cached, but never stale.</b> The menu page is cached for speed and refreshed by tag only when staff save.</li>
+              </ul>
+            </section>
+          </div>
+          <nav class="case-nav" aria-label="More projects"></nav>
+        </article>
+
+        <article class="case" id="case-family-calendar" data-case="family-calendar" data-title="Family Calendar" hidden>
+          <a class="back" href="#work"><span aria-hidden="true">←</span> All projects</a>
+          <header class="case-head">
+            <span class="label">Home app · Python + Chromecast</span>
+            <h1>Family Calendar</h1>
+            <p class="case-lede">A shared calendar for our family, shown on the TV through an old Chromecast. Everyone adds things from their phone, and the TV updates on its own.</p>
+            <dl class="case-facts">
+              <div><dt>Server</dt><dd>Python, standard library</dd></div>
+              <div><dt>Frontend</dt><dd>Vanilla JS, HTML, CSS</dd></div>
+              <div><dt>Code</dt><dd>~12,000 lines</dd></div>
+              <div><dt>Used by</dt><dd>My family, every day</dd></div>
+            </dl>
+          </header>
+          <figure class="shot shot--tall">
+            <img src="img/calendar-tv.jpg" width="1080" height="1920" alt="The family calendar TV view in portrait: clock and weather on top, a week of events per family member, and countdowns, electricity price and elf camera below" loading="lazy">
+            <figcaption>The TV view on our portrait-mounted screen: clock, weather, the week per person, countdowns, electricity price and the elf camera. Names, photos and QR codes are blurred for privacy.</figcaption>
+          </figure>
+          <div class="case-body">
+            <section>
+              <h2>The problem</h2>
+              <p>A busy family has a lot going on: training, school, dinners, birthdays and shopping. A paper calendar on the fridge is never up to date, and a calendar app on one phone doesn't help the rest of the house. I wanted one screen everyone sees, where anyone can add something in seconds.</p>
+            </section>
+            <section>
+              <h2>How it fits together</h2>
+              <ol class="flow">
+                <li><b>Phones</b><span>Each person has their own page, protected by a 4-digit PIN. An admin page handles everything else.</span></li>
+                <li><b>server.py</b><span>A Python server on a home PC stores events, lists and settings, and syncs outside calendars.</span></li>
+                <li><b>cast.py</b><span>Finds the Chromecasts on the network and keeps the TV page running on each one.</span></li>
+                <li><b>The TV</b><span>Shows the clock, weather and coming week, and updates itself.</span></li>
+              </ol>
+            </section>
+            <section>
+              <h2>Add events the way you say them</h2>
+              <p>Instead of a long form, you type a sentence. The parser works out who, when and how often, and shows a preview of what it understood before you tap Add.</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>You type</th><th>It becomes</th></tr></thead>
+                  <tbody>
+                    <tr><td>Football Tuesday 17:30 every week</td><td>every Tuesday at 17:30</td></tr>
+                    <tr><td>Swimming Tuesdays and Thursdays 18</td><td>two entries, every Tuesday and Thursday</td></tr>
+                    <tr><td>Dinner at grandma's tomorrow 18–21 everyone</td><td>tomorrow 18:00–21:00, whole family</td></tr>
+                    <tr><td>Mum's birthday 12 May every year countdown</td><td>every year, with a countdown</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="note">The app itself is in Swedish. These are translated examples.</p>
+            </section>
+            <section>
+              <h2>What's on it</h2>
+              <div class="feature-grid">
+                <div><h3>Calendar sync</h3><p>Google and iCloud calendars through iCal links, read every 10 minutes and shown 3 months ahead.</p></div>
+                <div><h3>Voice reminders</h3><p>"Hey Google, remind me…" goes to Google Tasks and shows up under To do. Ticking it off on the calendar ticks it off in Google too.</p></div>
+                <div><h3>Photos</h3><p>A slideshow on the TV. Guests can send photos by scanning a QR code, and they appear once an admin approves them.</p></div>
+                <div><h3>Party mode</h3><p>Games with rules, teams, a schedule and live scores on the TV, ending with a podium at prize-giving.</p></div>
+                <div><h3>Football</h3><p>Searches about 50 leagues and cups, shows live scores, and turns the TV into the team's colours around kick-off.</p></div>
+                <div><h3>Everyday</h3><p>Messages to the TV, weekly dinners, chores with stars, bedtime warnings, electricity prices, bus times and bin collection.</p></div>
+              </div>
+              <p>It also has an elf camera for Christmas, birthday confetti and a night mode that dims the screen. Every feature can be switched off.</p>
+            </section>
+            <section>
+              <h2>Keeping it safe</h2>
+              <ul class="points">
+                <li>PINs are only stored as hashes. After 5 wrong tries in a row, login locks for 30 seconds, then longer.</li>
+                <li>The TV needs no PIN. The server creates a secret key that only the cast script sends.</li>
+                <li>Guests can only send photos. They can't see the calendar.</li>
+                <li>The calendar is meant for the home network only. For remote access I use Tailscale rather than opening a port to the internet.</li>
+                <li>A backup is saved every day, and the last 14 are kept. Before anything is restored, a backup of the current state is saved first.</li>
+              </ul>
+            </section>
+            <section>
+              <h2>Decisions I made</h2>
+              <ul class="points">
+                <li><b>Only the standard library on the server.</b> Data lives in one JSON file, so a backup is just a copy of that file.</li>
+                <li><b>Built for an old Chromecast.</b> Big images are too heavy for it, so the server makes a smaller TV version of every photo.</li>
+                <li><b>One-way sync.</b> Synced events are edited in Google or iCloud, which avoids conflicts between two sources of truth.</li>
+              </ul>
+            </section>
+          </div>
+          <nav class="case-nav" aria-label="More projects"></nav>
+        </article>
+
+        <article class="case" id="case-hyllan" data-case="hyllan" data-title="Hyllan" hidden>
+          <a class="back" href="#work"><span aria-hidden="true">←</span> All projects</a>
+          <header class="case-head">
+            <span class="label">Webshop · Final project, JavaScript 3</span>
+            <h1>Hyllan</h1>
+            <p class="case-lede">A webshop where you can browse, search, filter and sort products, keep a cart that survives reloads, and complete a simulated purchase.</p>
+            <dl class="case-facts">
+              <div><dt>Framework</dt><dd>Next.js 16, React 19</dd></div>
+              <div><dt>Language</dt><dd>TypeScript</dd></div>
+              <div><dt>Tests</dt><dd>49 in 9 files</dd></div>
+              <div><dt>Data</dt><dd>DummyJSON API</dd></div>
+            </dl>
+          </header>
+          <figure class="shot">
+            <img src="img/hyllan.jpg" width="1440" height="830" alt="Hyllan home page with search, category and sort controls above product cards" loading="lazy">
+            <figcaption>The catalog: search, category filter and sorting, all mirrored in the URL.</figcaption>
+          </figure>
+          <div class="case-body">
+            <section>
+              <h2>Features</h2>
+              <ul class="points">
+                <li>A product catalog with search, category filters and price sorting that can be combined and reset.</li>
+                <li>Filters live in the URL, so a filtered view can be shared or reloaded without losing anything.</li>
+                <li>Product pages with breadcrumbs, related products and a proper 404.</li>
+                <li>A cart built with Context and <code>useReducer</code>, saved in localStorage.</li>
+                <li>A checkout form with clear error messages, and an order confirmation with an order number.</li>
+                <li>Designed loading, error and empty states on every page that fetches data.</li>
+              </ul>
+            </section>
+            <section>
+              <h2>Checkout, step by step</h2>
+              <ol class="flow">
+                <li><b>Validate</b><span>The form is checked with a Zod schema, and errors disappear as the user fixes them.</span></li>
+                <li><b>Send ids only</b><span>Only product ids and quantities go to the server, never prices.</span></li>
+                <li><b>Check again</b><span>A Server Action validates with the same schema and fetches real prices from the API.</span></li>
+                <li><b>Confirm</b><span>The cart empties and the user sees the order. If anything fails, the cart and form are kept.</span></li>
+              </ol>
+            </section>
+            <section>
+              <h2>Server or client</h2>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Part</th><th>Runs on</th><th>Why</th></tr></thead>
+                  <tbody>
+                    <tr><td>Home page</td><td>Server</td><td>Ready HTML is better for SEO and avoids a spinner. Cached for an hour.</td></tr>
+                    <tr><td>Product catalog</td><td>Client</td><td>Search reacts on every keystroke. About 200 products are filtered locally, with no extra requests.</td></tr>
+                    <tr><td>Add to cart button</td><td>Client</td><td>The only interactive part of the card, so the rest can stay server-rendered.</td></tr>
+                    <tr><td>Related products</td><td>Client + TanStack Query</td><td>Secondary content that shouldn't slow the page. Cached for 5 minutes.</td></tr>
+                    <tr><td>Place order</td><td>Server Action</td><td>The client can't affect the price or the result.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+            <figure class="shot">
+              <img src="img/hyllan-product.jpg" width="1440" height="780" alt="Hyllan product page with breadcrumbs, image, price and an Add to cart button" loading="lazy">
+              <figcaption>A product page with breadcrumbs, stock status and related products below.</figcaption>
+            </figure>
+            <section>
+              <h2>Details I'm proud of</h2>
+              <ul class="points">
+                <li><b>Money in cents.</b> Totals are counted in whole cents so floating-point errors like 0.1 + 0.2 never reach a receipt.</li>
+                <li><b>No hydration flicker.</b> The first render is always an empty cart on both server and client. The saved cart loads after mount, and saving waits until loading is done so it never overwrites itself.</li>
+                <li><b>Broken storage is handled.</b> Cart data from localStorage is validated, so corrupt JSON or blocked storage gives an empty cart instead of a crash.</li>
+                <li><b>A type-checked reducer.</b> Cart actions are a discriminated union with an exhaustiveness check, so a missing case is a compile error.</li>
+                <li><b>Accessible.</b> Skip link, visible focus, live regions for cart updates, errors linked to fields, WCAG AA contrast and 44 × 44 px touch targets.</li>
+              </ul>
+            </section>
+            <section>
+              <h2>Testing</h2>
+              <p>49 tests in 9 files cover the reducer, filtering and URL handling, the API layer (including timeouts, 404 and invalid data), the catalog, checkout form, cart and order flows, and server-side validation. Every API call is mocked, so the tests pass even when the API is down.</p>
+            </section>
+          </div>
+          <nav class="case-nav" aria-label="More projects"></nav>
+        </article>
+
+        <article class="case" id="case-trading-bot" data-case="trading-bot" data-title="Trading Bot" hidden>
+          <a class="back" href="#work"><span aria-hidden="true">←</span> All projects</a>
+          <header class="case-head">
+            <span class="label">Algorithmic trading · Python</span>
+            <h1>Trading Bot</h1>
+            <p class="case-lede">An algorithmic trading bot for the Alpaca broker, built to be backtested on historical data and run on paper money before any real capital is at risk.</p>
+            <dl class="case-facts">
+              <div><dt>Language</dt><dd>Python</dd></div>
+              <div><dt>Data</dt><dd>pandas, numpy</dd></div>
+              <div><dt>Dashboard</dt><dd>Flask</dd></div>
+              <div><dt>Mode</dt><dd>Paper trading</dd></div>
+            </dl>
+          </header>
+          <figure class="shot">
+            <img src="img/trading-bot.jpg" width="1440" height="501" alt="Trading bot dashboard showing the active strategy settings and the open positions with stop-loss levels" loading="lazy">
+            <figcaption>From the web dashboard: the active strategy, with settings you can edit, and the open positions with their stop-loss levels. The interface is in Swedish.</figcaption>
+          </figure>
+          <div class="case-body">
+            <section>
+              <h2>From idea to trade</h2>
+              <ol class="flow">
+                <li><b>Backtest</b><span>Run a strategy day by day on split- and dividend-adjusted history.</span></li>
+                <li><b>Sweep</b><span>Test the parameters across many stocks and rank them by Sharpe ratio.</span></li>
+                <li><b>Paper trade</b><span>Run the best setup on a simulated account with real market data.</span></li>
+                <li><b>Schedule</b><span>A daily run after market close, plus an hourly stop-loss check during trading hours.</span></li>
+              </ol>
+            </section>
+            <section>
+              <h2>Strategies</h2>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Strategy</th><th>Idea</th><th>Parameters</th></tr></thead>
+                  <tbody>
+                    <tr><td>SMA crossover</td><td>Follow the trend when a fast average crosses a slow one</td><td>fast, slow</td></tr>
+                    <tr><td>Mean-reversion</td><td>Buy when price falls outside its Bollinger Band</td><td>window, std devs</td></tr>
+                    <tr><td>Trend-filtered mean-reversion</td><td>Mean-reversion, but only in a long-term uptrend</td><td>window, std devs, trend window</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>All strategies share one interface, so the backtester, the live trader and the dashboard work with any of them.</p>
+            </section>
+            <section>
+              <h2>Risk management</h2>
+              <ul class="points">
+                <li><b>Stop-loss.</b> A position closes if the price falls a set percentage below the entry price. An hourly job sells straight away if the stop is hit, and the daily run also checks the day's low.</li>
+                <li><b>Volatility targeting.</b> Position size scales so realised volatility stays around 15% a year, instead of always investing everything.</li>
+                <li><b>Paper first.</b> Live trading needs an explicit setting, and the README warns against it until a strategy has been tested on paper for a long time.</li>
+              </ul>
+            </section>
+            <section>
+              <h2>What testing taught me</h2>
+              <p>After testing across 8 stocks over 5 years, in both bull and bear markets, mean-reversion with a 20-day window, 2.5 standard deviations and a 15% volatility target was the most consistent setup. It also had clearly lower drawdown than buy-and-hold. These are backtest results, not a promise of future returns.</p>
+              <p>The next steps I've written down are adding transaction costs and slippage to the backtester, looking into stocks with unusually high drawdown, and moving to portfolio-level rules such as a maximum number of open positions.</p>
+            </section>
+            <section>
+              <h2>Tools around it</h2>
+              <ul class="points">
+                <li>Command-line tools for backtests, parameter sweeps, paper runs and account status, with equity charts in matplotlib.</li>
+                <li>A Flask web dashboard with positions, orders, an interactive equity chart, a buy/hold signal per stock and an editable watchlist. New tickers are validated before they're saved.</li>
+                <li>pytest tests for the stop-loss logic in the live trader.</li>
+              </ul>
+            </section>
+          </div>
+          <nav class="case-nav" aria-label="More projects"></nav>
+        </article>
+
+        <article class="case" id="case-filmrecension" data-case="filmrecension" data-title="FilmRecension" hidden>
+          <a class="back" href="#work"><span aria-hidden="true">←</span> All projects</a>
+          <header class="case-head">
+            <span class="label">REST API · Node.js</span>
+            <h1>FilmRecension</h1>
+            <p class="case-lede">The backend for a movie review site. Anyone can browse movies and read reviews, and signed-in users can write reviews, edit their own and keep a watchlist.</p>
+            <dl class="case-facts">
+              <div><dt>Runtime</dt><dd>Node.js, Express 4</dd></div>
+              <div><dt>Database</dt><dd>MySQL</dd></div>
+              <div><dt>Auth</dt><dd>JWT, bcrypt</dd></div>
+              <div><dt>Endpoints</dt><dd>11</dd></div>
+            </dl>
+          </header>
+          <figure class="shot">
+            <img src="img/filmrecension.jpg" width="1440" height="900" alt="FilmRecension test page with forms for account, movies, reviews and watchlist" loading="lazy">
+            <figcaption>The test page I built for trying the API: switch between users and see every response with its status code. The interface is in Swedish.</figcaption>
+          </figure>
+          <div class="case-body">
+            <section>
+              <h2>How a request is handled</h2>
+              <ol class="flow">
+                <li><b>Route</b><span>A thin route file reads the parameters and the body.</span></li>
+                <li><b>Auth</b><span>Protected routes verify the JWT and take the user id from the token.</span></li>
+                <li><b>Validate</b><span>Ids, ratings, comments and emails are checked before any SQL runs.</span></li>
+                <li><b>Model</b><span>A model class runs a parameterized query and returns plain data.</span></li>
+                <li><b>Respond</b><span>JSON with the right status code, or one shared error shape.</span></li>
+              </ol>
+            </section>
+            <section>
+              <h2>Endpoints</h2>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Method</th><th>Route</th><th>What it does</th><th>Auth</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>POST</code></td><td><code>/api/auth/register</code></td><td>Create an account</td><td>No</td></tr>
+                    <tr><td><code>POST</code></td><td><code>/api/auth/login</code></td><td>Log in and get a token</td><td>No</td></tr>
+                    <tr><td><code>GET</code></td><td><code>/api/movies</code></td><td>List movies with average rating, optional genre filter</td><td>No</td></tr>
+                    <tr><td><code>GET</code></td><td><code>/api/movies/:id</code></td><td>Get one movie</td><td>No</td></tr>
+                    <tr><td><code>GET</code></td><td><code>/api/movies/:movieId/reviews</code></td><td>List a movie's reviews</td><td>No</td></tr>
+                    <tr><td><code>POST</code></td><td><code>/api/movies/:movieId/reviews</code></td><td>Write a review</td><td>Yes</td></tr>
+                    <tr><td><code>PUT</code></td><td><code>/api/reviews/:id</code></td><td>Replace your own review</td><td>Owner</td></tr>
+                    <tr><td><code>DELETE</code></td><td><code>/api/reviews/:id</code></td><td>Delete your own review</td><td>Owner</td></tr>
+                    <tr><td><code>GET</code></td><td><code>/api/watchlist</code></td><td>Show your watchlist</td><td>Yes</td></tr>
+                    <tr><td><code>POST</code></td><td><code>/api/watchlist/:movieId</code></td><td>Add a movie</td><td>Yes</td></tr>
+                    <tr><td><code>DELETE</code></td><td><code>/api/watchlist/:movieId</code></td><td>Remove a movie</td><td>Yes</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+            <section>
+              <h2>Design decisions</h2>
+              <ul class="points">
+                <li><b>One review per user per movie,</b> enforced by a unique key in the database. This keeps the average rating fair.</li>
+                <li><b>PUT, not PATCH, for edits.</b> PUT replaces the review, so it's validated exactly like a new one.</li>
+                <li><b>The user id always comes from the verified token.</b> No route accepts a user id from the client, so nobody can act as someone else.</li>
+                <li><b>Models own the SQL.</b> Routes only deal with HTTP. The user model removes the password hash when converted to JSON, so it can never leak.</li>
+                <li><b>Cascading deletes</b> remove a user's or movie's reviews and watchlist rows instead of leaving orphans.</li>
+              </ul>
+            </section>
+            <section>
+              <h2>Security</h2>
+              <ul class="points">
+                <li>Passwords are hashed with bcrypt. Login gives the same error for an unknown email and a wrong password.</li>
+                <li>Every query uses placeholders, never string concatenation.</li>
+                <li>Changing someone else's review returns 403. Errors return a generic message, and details are only logged on the server.</li>
+                <li>The server refuses to start without a JWT secret.</li>
+              </ul>
+              <p>Next I would add rate limiting on login, an admin role for managing movies, pagination and refresh tokens.</p>
+            </section>
+          </div>
+          <nav class="case-nav" aria-label="More projects"></nav>
+        </article>
+
+        <article class="case" id="case-desktop-companion" data-case="desktop-companion" data-title="Desktop Companion" hidden>
+          <a class="back" href="#work"><span aria-hidden="true">←</span> All projects</a>
+          <header class="case-head">
+            <span class="label">Embedded · ESP32-S3</span>
+            <h1>Desktop Companion</h1>
+            <p class="case-lede">A small round AMOLED screen on my desk that shows live information from my PC, connected with a single USB-C cable.</p>
+            <dl class="case-facts">
+              <div><dt>Board</dt><dd>ESP32-S3, 1.32″ AMOLED</dd></div>
+              <div><dt>Firmware</dt><dd>ESP-IDF, LVGL 9, C++</dd></div>
+              <div><dt>Host</dt><dd>Python on Windows</dd></div>
+              <div><dt>Link</dt><dd>JSON lines over USB</dd></div>
+            </dl>
+          </header>
+          <div class="case-body">
+            <section>
+              <h2>What it shows</h2>
+              <ul class="points">
+                <li><b>System:</b> CPU and RAM use, temperatures and network speed.</li>
+                <li><b>Media:</b> what's playing in Spotify, a browser tab or any media app, with tap to play or pause.</li>
+                <li><b>GitHub:</b> the current branch and latest commit of a repo, its latest CI run and open pull requests.</li>
+                <li><b>Notifications:</b> planned, but blocked by a gap in the Windows library I use. The page fails gracefully while the rest keeps working.</li>
+              </ul>
+            </section>
+            <section>
+              <h2>How it works</h2>
+              <ol class="flow">
+                <li><b>Collect</b><span>A Python script on the PC reads system stats, media, and GitHub data.</span></li>
+                <li><b>Send</b><span>It streams the data to the board as JSON lines over serial.</span></li>
+                <li><b>Receive</b><span>The firmware reads the stream from the chip's native USB port.</span></li>
+                <li><b>Draw</b><span>LVGL renders swipeable pages on the round screen.</span></li>
+              </ol>
+              <p>The display and touch drivers come from the board maker's official example. The dashboard pages and the serial protocol are my own.</p>
+            </section>
+            <section>
+              <h2>Problems I solved</h2>
+              <ul class="points">
+                <li><b>Data never arrived.</b> The board's only USB-C port is the chip's built-in USB serial, not a separate UART chip. The firmware had to use that driver instead of the usual UART one before it received anything.</li>
+                <li><b>The wrong COM port.</b> If the board was unplugged for a moment, the host could latch onto the PC's built-in port and never try again. Now it only considers real USB devices and retries every 2 seconds.</li>
+                <li><b>A library that wouldn't install.</b> The Windows library only ships ready-made builds up to Python 3.12, so I pinned the host's environment to that version.</li>
+                <li><b>Always on.</b> A scheduled task starts the host hidden at logon, restarts it if it crashes and writes a log to check first when something looks wrong.</li>
+              </ul>
+            </section>
+          </div>
+          <nav class="case-nav" aria-label="More projects"></nav>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">Charlie Thörnberg · Malmö</footer>
   </div>
-
-  <section id="about">
-    <div class="about">
-      <div>
-        <h2>About</h2>
-        <dl class="spec about-spec">
-          <div><dt>Based in</dt><dd>Malmö</dd></div>
-          <div><dt>Studying</dt><dd>Grit Academy</dd></div>
-          <div><dt>Day job</dt><dd>Sous chef, Quan</dd></div>
-          <div><dt>Open to</dt><dd>Junior roles, freelance</dd></div>
-        </dl>
-      </div>
-      <div class="bio">
-        <p>I'm Charlie Thörnberg, a developer based in Malmö. I study at Grit Academy and build projects on the side that range from web apps to computer vision and embedded hardware.</p>
-        <p>I also work as a sous chef at Quan. A busy kitchen teaches you to plan ahead, stay calm under pressure and check every plate before it leaves the pass. I bring the same habits to code: plan the structure, test it properly and get the details right.</p>
-        <p>I'm looking for a junior developer role, and I take on freelance projects.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="work">
-    <div class="sec-head">
-      <h2>Selected work</h2>
-      <span class="label">2026</span>
-    </div>
-
-    <article class="featured">
-      <div class="body">
-        <span class="label">Computer vision · Browser app · Live</span>
-        <h3><a class="case-link" href="#darteye">DartEye</a></h3>
-        <p class="tagline">Automatic scoring for a steel-tip dartboard with one camera, an iPad and a TV. Runs in Safari with no install, no server and no account.</p>
-        <ul class="points">
-          <li>Spots each new dart, finds the tip and works out the score from a single webcam.</li>
-          <li>Auto-align finds the board in the picture and calibrates itself to about 1&nbsp;mm.</li>
-          <li>Add phones as extra cameras by scanning a QR code. They run detection themselves and send only the dart position, peer to peer.</li>
-          <li>Fuses every camera's view and votes out the odd one when a shadow or the wrong end of the dart fools a camera.</li>
-          <li>12 game modes for 1–8 players, from X01 and Cricket to a co-op Asteroid game, with a caller voice and checkout hints.</li>
-        </ul>
-        <div class="chips">
-          <span class="chip">Vanilla JS</span><span class="chip">Canvas</span><span class="chip">getUserMedia</span>
-          <span class="chip">PeerJS / WebRTC</span><span class="chip">No build step</span>
-        </div>
-        <div class="cta-row"><a class="cta" href="https://kingtutz.github.io/darteye/">Play DartEye ↗</a><a class="more" href="#darteye">How it works <span aria-hidden="true">→</span></a></div>
-      </div>
-      <div class="side">
-        <span class="label">Simulator test · 30 darts</span>
-        <table class="measure">
-          <tbody>
-            <tr>
-              <th scope="row">1 camera, scored correctly
-                <div class="bar"><i style="width:88%"></i></div></th>
-              <td>26–27 / 30</td>
-            </tr>
-            <tr>
-              <th scope="row">3 cameras, scored correctly
-                <div class="bar"><i style="width:96.7%"></i></div></th>
-              <td>29 / 30</td>
-            </tr>
-            <tr><th scope="row">Median tip error, 3 cameras</th><td>1.2 mm</td></tr>
-            <tr><th scope="row">Worst tip error, 3 cameras</th><td>2.4 mm</td></tr>
-          </tbody>
-        </table>
-        <p class="note">Measured with the built-in simulator, which renders a board and throws virtual darts from three camera angles, so detection can be tested without hardware.</p>
-      </div>
-    </article>
-
-    <div class="rows">
-      <article class="row">
-        <div>
-          <h3><a class="case-link" href="#mist">Mist</a></h3>
-          <p class="label kind">Website · Cocktail bar</p>
-        </div>
-        <div class="desc">
-          <p>A moody one-page site for a cocktail bar: hero, intro, a weekly tasting event, tabbed drinks menu, opening hours and booking. Staff can edit the menu themselves from a password-protected admin page, and the public page refreshes the moment they save.</p>
-          <div class="chips">
-            <span class="chip">Next.js</span><span class="chip">Server Actions</span><span class="chip">TypeScript</span>
-            <span class="chip">httpOnly sessions</span>
-          </div>
-          <a class="more" href="#mist">Read the full story <span aria-hidden="true">→</span></a>
-        </div>
-        <dl class="spec">
-          <div><dt>Menu tabs</dt><dd>editable</dd></div>
-          <div><dt>Admin session</dt><dd>30 days</dd></div>
-          <div><dt>Cache</dt><dd>tag-revalidated</dd></div>
-        </dl>
-      </article>
-
-      <article class="row">
-        <div>
-          <h3><a class="case-link" href="#family-calendar">Family Calendar</a></h3>
-          <p class="label kind">Home app · Python + Chromecast</p>
-        </div>
-        <div class="desc">
-          <p>A shared family calendar that runs on an old Chromecast in our home. The TV shows the clock, the weather and the coming week, with one row per family member. Everyone adds things from their phone, and the TV updates on its own.</p>
-          <p>You type events the way you'd say them, like "Football Tuesday 17:30 every week", and a parser turns that into a recurring event, with a preview of what it understood. It syncs Google and iCloud calendars and Google Tasks, so "Hey Google, remind me…" lands on the TV.</p>
-          <p>It grew with the family: a photo slideshow guests can add to by QR code (after approval), a party mode with games, teams and live scores, live football scores with the TV in the team's colours, an elf camera for Christmas, chores with stars, electricity prices and bus times. Every feature can be switched off.</p>
-          <div class="chips">
-            <span class="chip">Python stdlib server</span><span class="chip">pychromecast</span><span class="chip">Vanilla JS</span>
-            <span class="chip">Google APIs</span><span class="chip">iCal</span><span class="chip">PIN auth</span>
-          </div>
-          <a class="more" href="#family-calendar">Read the full story <span aria-hidden="true">→</span></a>
-        </div>
-        <dl class="spec">
-          <div><dt>Code</dt><dd>~12,000 lines</dd></div>
-          <div><dt>Leagues searched</dt><dd>~50</dd></div>
-          <div><dt>Calendar sync</dt><dd>every 10 min</dd></div>
-          <div><dt>Daily backups kept</dt><dd>14</dd></div>
-          <div><dt>PIN lockout</dt><dd>after 5 tries</dd></div>
-        </dl>
-      </article>
-
-      <article class="row">
-        <div>
-          <h3><a class="case-link" href="#hyllan">Hyllan</a></h3>
-          <p class="label kind">Webshop · Final project, JavaScript 3</p>
-        </div>
-        <div class="desc">
-          <p>A webshop with search, filters and sorting that live in the URL, a cart that survives reloads, and a simulated checkout. The server never trusts the client: the order is re-validated with the same Zod schema and priced again from the API before it is confirmed.</p>
-          <p>Totals are counted in cents so 0.1 + 0.2 never shows up on a receipt. Built for keyboard and screen-reader use, with live regions, focus handling and WCAG AA contrast.</p>
-          <div class="chips">
-            <span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span>
-            <span class="chip">TanStack Query</span><span class="chip">React Hook Form + Zod</span><span class="chip">Vitest</span>
-          </div>
-          <a class="more" href="#hyllan">Read the full story <span aria-hidden="true">→</span></a>
-        </div>
-        <dl class="spec">
-          <div><dt>Tests</dt><dd>49 in 9 files</dd></div>
-          <div><dt>Products</dt><dd>~194</dd></div>
-          <div><dt>API error types</dt><dd>5</dd></div>
-          <div><dt>Touch targets</dt><dd>≥ 44 × 44 px</dd></div>
-        </dl>
-      </article>
-
-      <article class="row">
-        <div>
-          <h3><a class="case-link" href="#trading-bot">Trading Bot</a></h3>
-          <p class="label kind">Algorithmic trading · Python</p>
-        </div>
-        <div class="desc">
-          <p>An algorithmic trading bot for Alpaca, built to be backtested on history and run on paper money before any real capital is at risk. Three strategies share one interface: SMA crossover, Bollinger mean-reversion, and mean-reversion that only trades in an uptrend.</p>
-          <p>A day-by-day backtest engine with stop-loss and volatility-targeted sizing, parameter sweeps ranked by Sharpe ratio, scheduled daily runs plus an hourly stop-loss check, and a Flask dashboard for positions, equity and the watchlist.</p>
-          <div class="chips">
-            <span class="chip">Python</span><span class="chip">pandas</span><span class="chip">alpaca-py</span>
-            <span class="chip">Flask</span><span class="chip">matplotlib</span><span class="chip">pytest</span>
-          </div>
-          <a class="more" href="#trading-bot">Read the full story <span aria-hidden="true">→</span></a>
-        </div>
-        <dl class="spec">
-          <div><dt>Strategies</dt><dd>3</dd></div>
-          <div><dt>Swept across</dt><dd>8 stocks, 5 yrs</dd></div>
-          <div><dt>Volatility target</dt><dd>15 % / yr</dd></div>
-          <div><dt>Stop-loss check</dt><dd>hourly</dd></div>
-        </dl>
-      </article>
-
-      <article class="row">
-        <div>
-          <h3><a class="case-link" href="#filmrecension">FilmRecension</a></h3>
-          <p class="label kind">REST API · Node.js</p>
-        </div>
-        <div class="desc">
-          <p>The backend for a movie review site. Anyone can browse movies and read reviews; signed-in users write one review per movie, edit only their own, and keep a watchlist.</p>
-          <p>Security is designed in: bcrypt-hashed passwords, JWT auth where the user id only ever comes from the verified token, parameterized SQL everywhere, ownership checks that return 403, and models that can never leak a password hash.</p>
-          <div class="chips">
-            <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">MySQL</span>
-            <span class="chip">JWT</span><span class="chip">bcrypt</span>
-          </div>
-          <a class="more" href="#filmrecension">Read the full story <span aria-hidden="true">→</span></a>
-        </div>
-        <dl class="spec">
-          <div><dt>Endpoints</dt><dd>11</dd></div>
-          <div><dt>Tables</dt><dd>4</dd></div>
-          <div><dt>Status codes handled</dt><dd>8</dd></div>
-          <div><dt>Rating scale</dt><dd>1–10</dd></div>
-        </dl>
-      </article>
-
-      <article class="row">
-        <div>
-          <h3><a class="case-link" href="#desktop-companion">Desktop Companion</a></h3>
-          <p class="label kind">Embedded · ESP32-S3</p>
-        </div>
-        <div class="desc">
-          <p>A round AMOLED display on my desk, driven by my PC over one USB-C cable. Swipe between system stats, now playing (with tap to pause), and the latest commit and CI status of a GitHub repo.</p>
-          <p>The firmware is ESP-IDF with LVGL v9; a Python host streams JSON lines over the chip's native USB serial. It starts hidden at logon and reconnects on its own when the board is unplugged.</p>
-          <div class="chips">
-            <span class="chip">C++</span><span class="chip">ESP-IDF</span><span class="chip">LVGL 9</span>
-            <span class="chip">Python</span><span class="chip">Serial protocol</span>
-          </div>
-          <a class="more" href="#desktop-companion">Read the full story <span aria-hidden="true">→</span></a>
-        </div>
-        <dl class="spec">
-          <div><dt>Display</dt><dd>1.32″ round AMOLED</dd></div>
-          <div><dt>Working pages</dt><dd>3</dd></div>
-          <div><dt>Link</dt><dd>USB Serial/JTAG</dd></div>
-          <div><dt>Reconnect</dt><dd>every 2 s</dd></div>
-        </dl>
-      </article>
-    </div>
-  </section>
-
-  <section id="toolbox">
-    <div class="sec-head"><h2>Toolbox</h2><span class="label">What the projects above are made of</span></div>
-    <div class="tools">
-      <div>
-        <h3>Frontend</h3>
-        <p>React 19, Next.js App Router, TypeScript, TanStack Query, React Hook Form, CSS Modules, plain HTML/CSS/JS and Canvas when a framework would get in the way.</p>
-      </div>
-      <div>
-        <h3>Backend</h3>
-        <p>Node.js and Express, Next.js Server Actions, Flask, MySQL, REST design, JWT and bcrypt auth, Zod validation on both sides of the wire.</p>
-      </div>
-      <div>
-        <h3>Data &amp; Python</h3>
-        <p>pandas and numpy, backtesting and parameter sweeps, matplotlib, broker APIs (Alpaca, IBKR), scheduled jobs on Windows.</p>
-      </div>
-      <div>
-        <h3>Hardware &amp; testing</h3>
-        <p>ESP-IDF, LVGL, serial protocols, computer vision in the browser. Vitest, React Testing Library and pytest.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head"><h2>How I work</h2></div>
-    <div class="habits">
-      <div>
-        <h3>Test without the hardware</h3>
-        <p>DartEye ships with a simulator that throws virtual darts from three angles. Hyllan's tests mock every API call. I want to know a thing works before it meets the real world.</p>
-      </div>
-      <div>
-        <h3>Never trust the client</h3>
-        <p>Prices are recalculated on the server, user ids come from the verified token, and SQL is always parameterized. Security is part of the design, not a pass at the end.</p>
-      </div>
-      <div>
-        <h3>Write down the decisions</h3>
-        <p>Every README explains why: why PUT instead of PATCH, why the catalog filters locally, why the bot trades paper money first. The trade-offs are part of the work.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="contact">
-      <div class="contact-intro">
-        <h2>Have a project with tricky details? Let's talk.</h2>
-        <p>Open to junior developer roles and freelance work.</p>
-      </div>
-      <div class="links">
-        <div class="email-row">
-          <span id="email" class="email">challe-1992@hotmail.com</span>
-          <button type="button" id="copy-email" class="copy">Copy</button>
-        </div>
-        <a href="https://github.com/Kingtutz">github.com/Kingtutz ↗</a>
-        <a href="https://kingtutz.github.io/darteye/">kingtutz.github.io/darteye ↗</a>
-      </div>
-    </div>
-  </section>
-
-  </main>
-
-  <div id="cases" hidden>
-
-    <article class="case" id="case-darteye" data-case="darteye" data-title="DartEye" hidden>
-      <a class="back" href="#work"><span aria-hidden="true">←</span> All projects</a>
-      <header class="case-head">
-        <span class="label">Computer vision · Browser app · Live</span>
-        <h1>DartEye</h1>
-        <p class="case-lede">Automatic scoring for a steel-tip dartboard with one camera, an iPad and a TV. It runs in Safari, so there's nothing to install, no server and no account.</p>
-        <div class="case-actions">
-          <a class="cta" href="https://kingtutz.github.io/darteye/">Play DartEye ↗</a>
-        </div>
-        <dl class="case-facts">
-          <div><dt>Built with</dt><dd>HTML, CSS, JavaScript</dd></div>
-          <div><dt>Dependencies</dt><dd>None (PeerJS on demand)</dd></div>
-          <div><dt>Runs on</dt><dd>iPad, PC, Mac, phones</dd></div>
-          <div><dt>Players</dt><dd>1–8</dd></div>
-        </dl>
-      </header>
-      <figure class="shot">
-        <img src="img/darteye.jpg" width="1440" height="900" alt="DartEye scoreboard for a 501 game next to the drawn dartboard" loading="lazy">
-        <figcaption>The game screen: scoreboard on the left, the board on the right. On the TV, the board can be a straightened photo of your own board.</figcaption>
-      </figure>
-      <div class="case-body">
-        <section>
-          <h2>The problem</h2>
-          <p>Electronic dartboards score automatically, but steel-tip boards don't, and the camera systems that do it usually cost a lot and need special hardware. I wanted a scorer that works with a regular board and the devices we already had: an iPad, a cheap webcam and the TV.</p>
-        </section>
-        <section>
-          <h2>How a dart gets scored</h2>
-          <ol class="flow">
-            <li><b>Auto-align</b><span>Finds the board in the camera picture and calibrates the view to about 1&nbsp;mm.</span></li>
-            <li><b>Detect</b><span>Compares each frame with the empty board to spot a new dart.</span></li>
-            <li><b>Find the line</b><span>Works out the dart's line and where its tip is.</span></li>
-            <li><b>Fuse</b><span>Combines every camera's line into one position and votes out the odd one.</span></li>
-            <li><b>Score</b><span>Maps the position onto the board geometry and updates the game.</span></li>
-          </ol>
-        </section>
-        <section>
-          <h2>More cameras, more accuracy</h2>
-          <p>Each camera sees a dart as a line. Mapped onto the board, that line runs through the tip, so lines from cameras at different angles cross at the tip. When cameras disagree, for example because one picked the wrong end of the dart or saw a shadow, a vote throws out the odd one.</p>
-          <p>Safari on an iPad can only run one camera at a time, so extra angles come from phones. You scan a QR code, stand the phone up and tap Auto-align. The phone runs detection itself and sends only the dart's position over a direct peer-to-peer connection, not video.</p>
-          <div class="table-wrap">
-            <table class="ctable">
-              <thead><tr><th>Setup (simulator, 30 darts)</th><th>Scored correctly</th><th>Median error</th><th>Worst error</th></tr></thead>
-              <tbody>
-                <tr><td>1 camera</td><td>26–27</td><td>–</td><td>occasional big misses</td></tr>
-                <tr><td>3 cameras</td><td>29</td><td>1.2 mm</td><td>2.4 mm</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-        <section>
-          <h2>Games</h2>
-          <div class="table-wrap">
-            <table class="ctable">
-              <thead><tr><th>Classic</th><th>Practice</th><th>Arcade</th></tr></thead>
-              <tbody>
-                <tr><td>X01 (301/501/701, double in/out)</td><td>Bob's 27</td><td>Zombie Shooter</td></tr>
-                <tr><td>Cricket (standard, random, hidden)</td><td>121</td><td>Asteroid (co-op)</td></tr>
-                <tr><td>Around the Clock</td><td>Checkout Streak</td><td>Lumberjack</td></tr>
-                <tr><td>Shanghai</td><td>Power Scoring</td><td></td></tr>
-                <tr><td>Killer</td><td></td><td></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>A caller voice announces scores, checkout suggestions highlight the target on the board, and stats track averages and marks per round. If a dart is read wrong, you tap it and then tap where it really landed. Undo works across turns.</p>
-        </section>
-        <section>
-          <h2>Decisions I made</h2>
-          <ul class="points">
-            <li><b>No build step and no dependencies.</b> Plain scripts loaded in order keep it easy to host on GitHub Pages and to open on any device.</li>
-            <li><b>A built-in simulator.</b> It renders a board and throws virtual darts from three angles, so I can test detection, alignment and fusion without a board or cameras.</li>
-            <li><b>Phones send positions, not video.</b> That keeps the connection light enough for home Wi-Fi.</li>
-            <li><b>New games are one entry.</b> Adding a mode to a single list makes it show up in the game picker automatically.</li>
-          </ul>
-        </section>
-      </div>
-      <nav class="case-nav" aria-label="More projects"></nav>
-    </article>
-
-    <article class="case" id="case-mist" data-case="mist" data-title="Mist" hidden>
-      <a class="back" href="#work"><span aria-hidden="true">←</span> All projects</a>
-      <header class="case-head">
-        <span class="label">Website · Cocktail bar</span>
-        <h1>Mist</h1>
-        <p class="case-lede">A one-page website for a cocktail bar, with a menu the staff can edit themselves.</p>
-        <dl class="case-facts">
-          <div><dt>Framework</dt><dd>Next.js</dd></div>
-          <div><dt>Language</dt><dd>TypeScript</dd></div>
-          <div><dt>Admin</dt><dd>Password login</dd></div>
-          <div><dt>Content</dt><dd>One editable file</dd></div>
-        </dl>
-      </header>
-      <figure class="shot">
-        <img src="img/mist.jpg" width="1440" height="830" alt="Mist home page with the vertical MIST logo over a drifting green fog" loading="lazy">
-        <figcaption>The opening screen, with the logo over a slow, drifting fog.</figcaption>
-      </figure>
-      <div class="case-body">
-        <section>
-          <h2>The site</h2>
-          <p>A dark, moody page that matches a cocktail bar: a hero, a short intro, a weekly tasting evening with a four-drink menu, a tabbed drinks menu with signatures and classics, opening hours and booking. All the text lives in one file, so it's easy to change without touching the layout.</p>
-        </section>
-        <section>
-          <h2>Editing the menu</h2>
-          <ol class="flow">
-            <li><b>Log in</b><span>Staff open the admin page and enter the password.</span></li>
-            <li><b>Session</b><span>The server sets a secure, httpOnly cookie that lasts 30 days.</span></li>
-            <li><b>Edit</b><span>They add, change or remove drinks, sections and prices in a menu editor.</span></li>
-            <li><b>Save</b><span>A Server Action checks the session, cleans the input and saves the menu.</span></li>
-            <li><b>Go live</b><span>The cached menu is refreshed straight away, so the public page shows the change.</span></li>
-          </ol>
-        </section>
-        <section>
-          <h2>Decisions I made</h2>
-          <ul class="points">
-            <li><b>Server Actions instead of a separate API.</b> Saving happens on the server, so the browser never decides what gets stored.</li>
-            <li><b>The password lives on the server.</b> If it isn't set, the admin page says so instead of letting anyone in.</li>
-            <li><b>Cached, but never stale.</b> The menu page is cached for speed and refreshed by tag only when staff save.</li>
-          </ul>
-        </section>
-      </div>
-      <nav class="case-nav" aria-label="More projects"></nav>
-    </article>
-
-    <article class="case" id="case-family-calendar" data-case="family-calendar" data-title="Family Calendar" hidden>
-      <a class="back" href="#work"><span aria-hidden="true">←</span> All projects</a>
-      <header class="case-head">
-        <span class="label">Home app · Python + Chromecast</span>
-        <h1>Family Calendar</h1>
-        <p class="case-lede">A shared calendar for our family, shown on the TV through an old Chromecast. Everyone adds things from their phone, and the TV updates on its own.</p>
-        <dl class="case-facts">
-          <div><dt>Server</dt><dd>Python, standard library</dd></div>
-          <div><dt>Frontend</dt><dd>Vanilla JS, HTML, CSS</dd></div>
-          <div><dt>Code</dt><dd>~12,000 lines</dd></div>
-          <div><dt>Used by</dt><dd>My family, every day</dd></div>
-        </dl>
-      </header>
-      <figure class="shot shot-tall">
-        <img src="img/calendar-tv.jpg" width="1080" height="1920" alt="The family calendar TV view in portrait: clock and weather on top, a week of events per family member, and countdowns, electricity price and elf camera below" loading="lazy">
-        <figcaption>The TV view on our portrait-mounted screen: clock, weather, the week per person, countdowns, electricity price and the elf camera. Names, photos and QR codes are blurred for privacy.</figcaption>
-      </figure>
-      <div class="case-body">
-        <section>
-          <h2>The problem</h2>
-          <p>A busy family has a lot going on: training, school, dinners, birthdays and shopping. A paper calendar on the fridge is never up to date, and a calendar app on one phone doesn't help the rest of the house. I wanted one screen everyone sees, where anyone can add something in seconds.</p>
-        </section>
-        <section>
-          <h2>How it fits together</h2>
-          <ol class="flow">
-            <li><b>Phones</b><span>Each person has their own page, protected by a 4-digit PIN. An admin page handles everything else.</span></li>
-            <li><b>server.py</b><span>A Python server on a home PC stores events, lists and settings, and syncs outside calendars.</span></li>
-            <li><b>cast.py</b><span>Finds the Chromecasts on the network and keeps the TV page running on each one.</span></li>
-            <li><b>The TV</b><span>Shows the clock, weather and coming week, and updates itself.</span></li>
-          </ol>
-        </section>
-        <section>
-          <h2>Add events the way you say them</h2>
-          <p>Instead of a long form, you type a sentence. The parser works out who, when and how often, and shows a preview of what it understood before you tap Add.</p>
-          <div class="table-wrap">
-            <table class="ctable">
-              <thead><tr><th>You type</th><th>It becomes</th></tr></thead>
-              <tbody>
-                <tr><td>Football Tuesday 17:30 every week</td><td>every Tuesday at 17:30</td></tr>
-                <tr><td>Swimming Tuesdays and Thursdays 18</td><td>two entries, every Tuesday and Thursday</td></tr>
-                <tr><td>Dinner at grandma's tomorrow 18–21 everyone</td><td>tomorrow 18:00–21:00, whole family</td></tr>
-                <tr><td>Mum's birthday 12 May every year countdown</td><td>every year, with a countdown</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="note">The app itself is in Swedish. These are translated examples.</p>
-        </section>
-        <section>
-          <h2>What's on it</h2>
-          <div class="feature-grid">
-            <div><h3>Calendar sync</h3><p>Google and iCloud calendars through iCal links, read every 10 minutes and shown 3 months ahead.</p></div>
-            <div><h3>Voice reminders</h3><p>"Hey Google, remind me…" goes to Google Tasks and shows up under To do. Ticking it off on the calendar ticks it off in Google too.</p></div>
-            <div><h3>Photos</h3><p>A slideshow on the TV. Guests can send photos by scanning a QR code, and they appear once an admin approves them.</p></div>
-            <div><h3>Party mode</h3><p>Games with rules, teams, a schedule and live scores on the TV, ending with a podium at prize-giving.</p></div>
-            <div><h3>Football</h3><p>Searches about 50 leagues and cups, shows live scores, and turns the TV into the team's colours around kick-off.</p></div>
-            <div><h3>Everyday</h3><p>Messages to the TV, weekly dinners, chores with stars, bedtime warnings, electricity prices, bus times and bin collection.</p></div>
-          </div>
-          <p>It also has an elf camera for Christmas, birthday confetti and a night mode that dims the screen. Every feature can be switched off.</p>
-        </section>
-        <section>
-          <h2>Keeping it safe</h2>
-          <ul class="points">
-            <li>PINs are only stored as hashes. After 5 wrong tries in a row, login locks for 30 seconds, then longer.</li>
-            <li>The TV needs no PIN. The server creates a secret key that only the cast script sends.</li>
-            <li>Guests can only send photos. They can't see the calendar.</li>
-            <li>The calendar is meant for the home network only. For remote access I use Tailscale rather than opening a port to the internet.</li>
-            <li>A backup is saved every day, and the last 14 are kept. Before anything is restored, a backup of the current state is saved first.</li>
-          </ul>
-        </section>
-        <section>
-          <h2>Decisions I made</h2>
-          <ul class="points">
-            <li><b>Only the standard library on the server.</b> Data lives in one JSON file, so a backup is just a copy of that file.</li>
-            <li><b>Built for an old Chromecast.</b> Big images are too heavy for it, so the server makes a smaller TV version of every photo.</li>
-            <li><b>One-way sync.</b> Synced events are edited in Google or iCloud, which avoids conflicts between two sources of truth.</li>
-          </ul>
-        </section>
-      </div>
-      <nav class="case-nav" aria-label="More projects"></nav>
-    </article>
-
-    <article class="case" id="case-hyllan" data-case="hyllan" data-title="Hyllan" hidden>
-      <a class="back" href="#work"><span aria-hidden="true">←</span> All projects</a>
-      <header class="case-head">
-        <span class="label">Webshop · Final project, JavaScript 3</span>
-        <h1>Hyllan</h1>
-        <p class="case-lede">A webshop where you can browse, search, filter and sort products, keep a cart that survives reloads, and complete a simulated purchase.</p>
-        <dl class="case-facts">
-          <div><dt>Framework</dt><dd>Next.js 16, React 19</dd></div>
-          <div><dt>Language</dt><dd>TypeScript</dd></div>
-          <div><dt>Tests</dt><dd>49 in 9 files</dd></div>
-          <div><dt>Data</dt><dd>DummyJSON API</dd></div>
-        </dl>
-      </header>
-      <figure class="shot">
-        <img src="img/hyllan.jpg" width="1440" height="830" alt="Hyllan home page with search, category and sort controls above product cards" loading="lazy">
-        <figcaption>The catalog: search, category filter and sorting, all mirrored in the URL.</figcaption>
-      </figure>
-      <div class="case-body">
-        <section>
-          <h2>Features</h2>
-          <ul class="points">
-            <li>A product catalog with search, category filters and price sorting that can be combined and reset.</li>
-            <li>Filters live in the URL, so a filtered view can be shared or reloaded without losing anything.</li>
-            <li>Product pages with breadcrumbs, related products and a proper 404.</li>
-            <li>A cart built with Context and <code>useReducer</code>, saved in localStorage.</li>
-            <li>A checkout form with clear error messages, and an order confirmation with an order number.</li>
-            <li>Designed loading, error and empty states on every page that fetches data.</li>
-          </ul>
-        </section>
-        <section>
-          <h2>Checkout, step by step</h2>
-          <ol class="flow">
-            <li><b>Validate</b><span>The form is checked with a Zod schema, and errors disappear as the user fixes them.</span></li>
-            <li><b>Send ids only</b><span>Only product ids and quantities go to the server, never prices.</span></li>
-            <li><b>Check again</b><span>A Server Action validates with the same schema and fetches real prices from the API.</span></li>
-            <li><b>Confirm</b><span>The cart empties and the user sees the order. If anything fails, the cart and form are kept.</span></li>
-          </ol>
-        </section>
-        <section>
-          <h2>Server or client</h2>
-          <div class="table-wrap">
-            <table class="ctable">
-              <thead><tr><th>Part</th><th>Runs on</th><th>Why</th></tr></thead>
-              <tbody>
-                <tr><td>Home page</td><td>Server</td><td>Ready HTML is better for SEO and avoids a spinner. Cached for an hour.</td></tr>
-                <tr><td>Product catalog</td><td>Client</td><td>Search reacts on every keystroke. About 200 products are filtered locally, with no extra requests.</td></tr>
-                <tr><td>Add to cart button</td><td>Client</td><td>The only interactive part of the card, so the rest can stay server-rendered.</td></tr>
-                <tr><td>Related products</td><td>Client + TanStack Query</td><td>Secondary content that shouldn't slow the page. Cached for 5 minutes.</td></tr>
-                <tr><td>Place order</td><td>Server Action</td><td>The client can't affect the price or the result.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-        <figure class="shot">
-          <img src="img/hyllan-product.jpg" width="1440" height="780" alt="Hyllan product page with breadcrumbs, image, price and an Add to cart button" loading="lazy">
-          <figcaption>A product page with breadcrumbs, stock status and related products below.</figcaption>
-        </figure>
-        <section>
-          <h2>Details I'm proud of</h2>
-          <ul class="points">
-            <li><b>Money in cents.</b> Totals are counted in whole cents so floating-point errors like 0.1 + 0.2 never reach a receipt.</li>
-            <li><b>No hydration flicker.</b> The first render is always an empty cart on both server and client. The saved cart loads after mount, and saving waits until loading is done so it never overwrites itself.</li>
-            <li><b>Broken storage is handled.</b> Cart data from localStorage is validated, so corrupt JSON or blocked storage gives an empty cart instead of a crash.</li>
-            <li><b>A type-checked reducer.</b> Cart actions are a discriminated union with an exhaustiveness check, so a missing case is a compile error.</li>
-            <li><b>Accessible.</b> Skip link, visible focus, live regions for cart updates, errors linked to fields, WCAG AA contrast and 44 × 44 px touch targets.</li>
-          </ul>
-        </section>
-        <section>
-          <h2>Testing</h2>
-          <p>49 tests in 9 files cover the reducer, filtering and URL handling, the API layer (including timeouts, 404 and invalid data), the catalog, checkout form, cart and order flows, and server-side validation. Every API call is mocked, so the tests pass even when the API is down.</p>
-        </section>
-      </div>
-      <nav class="case-nav" aria-label="More projects"></nav>
-    </article>
-
-    <article class="case" id="case-trading-bot" data-case="trading-bot" data-title="Trading Bot" hidden>
-      <a class="back" href="#work"><span aria-hidden="true">←</span> All projects</a>
-      <header class="case-head">
-        <span class="label">Algorithmic trading · Python</span>
-        <h1>Trading Bot</h1>
-        <p class="case-lede">An algorithmic trading bot for the Alpaca broker, built to be backtested on historical data and run on paper money before any real capital is at risk.</p>
-        <dl class="case-facts">
-          <div><dt>Language</dt><dd>Python</dd></div>
-          <div><dt>Data</dt><dd>pandas, numpy</dd></div>
-          <div><dt>Dashboard</dt><dd>Flask</dd></div>
-          <div><dt>Mode</dt><dd>Paper trading</dd></div>
-        </dl>
-      </header>
-      <figure class="shot">
-        <img src="img/trading-bot.jpg" width="1440" height="501" alt="Trading bot dashboard showing the active strategy settings and the open positions with stop-loss levels" loading="lazy">
-        <figcaption>From the web dashboard: the active strategy, with settings you can edit, and the open positions with their stop-loss levels. The interface is in Swedish.</figcaption>
-      </figure>
-      <div class="case-body">
-        <section>
-          <h2>From idea to trade</h2>
-          <ol class="flow">
-            <li><b>Backtest</b><span>Run a strategy day by day on split- and dividend-adjusted history.</span></li>
-            <li><b>Sweep</b><span>Test the parameters across many stocks and rank them by Sharpe ratio.</span></li>
-            <li><b>Paper trade</b><span>Run the best setup on a simulated account with real market data.</span></li>
-            <li><b>Schedule</b><span>A daily run after market close, plus an hourly stop-loss check during trading hours.</span></li>
-          </ol>
-        </section>
-        <section>
-          <h2>Strategies</h2>
-          <div class="table-wrap">
-            <table class="ctable">
-              <thead><tr><th>Strategy</th><th>Idea</th><th>Parameters</th></tr></thead>
-              <tbody>
-                <tr><td>SMA crossover</td><td>Follow the trend when a fast average crosses a slow one</td><td>fast, slow</td></tr>
-                <tr><td>Mean-reversion</td><td>Buy when price falls outside its Bollinger Band</td><td>window, std devs</td></tr>
-                <tr><td>Trend-filtered mean-reversion</td><td>Mean-reversion, but only in a long-term uptrend</td><td>window, std devs, trend window</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>All strategies share one interface, so the backtester, the live trader and the dashboard work with any of them.</p>
-        </section>
-        <section>
-          <h2>Risk management</h2>
-          <ul class="points">
-            <li><b>Stop-loss.</b> A position closes if the price falls a set percentage below the entry price. An hourly job sells straight away if the stop is hit, and the daily run also checks the day's low.</li>
-            <li><b>Volatility targeting.</b> Position size scales so realised volatility stays around 15% a year, instead of always investing everything.</li>
-            <li><b>Paper first.</b> Live trading needs an explicit setting, and the README warns against it until a strategy has been tested on paper for a long time.</li>
-          </ul>
-        </section>
-        <section>
-          <h2>What testing taught me</h2>
-          <p>After testing across 8 stocks over 5 years, in both bull and bear markets, mean-reversion with a 20-day window, 2.5 standard deviations and a 15% volatility target was the most consistent setup. It also had clearly lower drawdown than buy-and-hold. These are backtest results, not a promise of future returns.</p>
-          <p>The next steps I've written down are adding transaction costs and slippage to the backtester, looking into stocks with unusually high drawdown, and moving to portfolio-level rules such as a maximum number of open positions.</p>
-        </section>
-        <section>
-          <h2>Tools around it</h2>
-          <ul class="points">
-            <li>Command-line tools for backtests, parameter sweeps, paper runs and account status, with equity charts in matplotlib.</li>
-            <li>A Flask web dashboard with positions, orders, an interactive equity chart, a buy/hold signal per stock and an editable watchlist. New tickers are validated before they're saved.</li>
-            <li>pytest tests for the stop-loss logic in the live trader.</li>
-          </ul>
-        </section>
-      </div>
-      <nav class="case-nav" aria-label="More projects"></nav>
-    </article>
-
-    <article class="case" id="case-filmrecension" data-case="filmrecension" data-title="FilmRecension" hidden>
-      <a class="back" href="#work"><span aria-hidden="true">←</span> All projects</a>
-      <header class="case-head">
-        <span class="label">REST API · Node.js</span>
-        <h1>FilmRecension</h1>
-        <p class="case-lede">The backend for a movie review site. Anyone can browse movies and read reviews, and signed-in users can write reviews, edit their own and keep a watchlist.</p>
-        <dl class="case-facts">
-          <div><dt>Runtime</dt><dd>Node.js, Express 4</dd></div>
-          <div><dt>Database</dt><dd>MySQL</dd></div>
-          <div><dt>Auth</dt><dd>JWT, bcrypt</dd></div>
-          <div><dt>Endpoints</dt><dd>11</dd></div>
-        </dl>
-      </header>
-      <figure class="shot">
-        <img src="img/filmrecension.jpg" width="1440" height="900" alt="FilmRecension test page with forms for account, movies, reviews and watchlist" loading="lazy">
-        <figcaption>The test page I built for trying the API: switch between users and see every response with its status code. The interface is in Swedish.</figcaption>
-      </figure>
-      <div class="case-body">
-        <section>
-          <h2>How a request is handled</h2>
-          <ol class="flow">
-            <li><b>Route</b><span>A thin route file reads the parameters and the body.</span></li>
-            <li><b>Auth</b><span>Protected routes verify the JWT and take the user id from the token.</span></li>
-            <li><b>Validate</b><span>Ids, ratings, comments and emails are checked before any SQL runs.</span></li>
-            <li><b>Model</b><span>A model class runs a parameterized query and returns plain data.</span></li>
-            <li><b>Respond</b><span>JSON with the right status code, or one shared error shape.</span></li>
-          </ol>
-        </section>
-        <section>
-          <h2>Endpoints</h2>
-          <div class="table-wrap">
-            <table class="ctable">
-              <thead><tr><th>Method</th><th>Route</th><th>What it does</th><th>Auth</th></tr></thead>
-              <tbody>
-                <tr><td><code>POST</code></td><td><code>/api/auth/register</code></td><td>Create an account</td><td>No</td></tr>
-                <tr><td><code>POST</code></td><td><code>/api/auth/login</code></td><td>Log in and get a token</td><td>No</td></tr>
-                <tr><td><code>GET</code></td><td><code>/api/movies</code></td><td>List movies with average rating, optional genre filter</td><td>No</td></tr>
-                <tr><td><code>GET</code></td><td><code>/api/movies/:id</code></td><td>Get one movie</td><td>No</td></tr>
-                <tr><td><code>GET</code></td><td><code>/api/movies/:movieId/reviews</code></td><td>List a movie's reviews</td><td>No</td></tr>
-                <tr><td><code>POST</code></td><td><code>/api/movies/:movieId/reviews</code></td><td>Write a review</td><td>Yes</td></tr>
-                <tr><td><code>PUT</code></td><td><code>/api/reviews/:id</code></td><td>Replace your own review</td><td>Owner</td></tr>
-                <tr><td><code>DELETE</code></td><td><code>/api/reviews/:id</code></td><td>Delete your own review</td><td>Owner</td></tr>
-                <tr><td><code>GET</code></td><td><code>/api/watchlist</code></td><td>Show your watchlist</td><td>Yes</td></tr>
-                <tr><td><code>POST</code></td><td><code>/api/watchlist/:movieId</code></td><td>Add a movie</td><td>Yes</td></tr>
-                <tr><td><code>DELETE</code></td><td><code>/api/watchlist/:movieId</code></td><td>Remove a movie</td><td>Yes</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-        <section>
-          <h2>Design decisions</h2>
-          <ul class="points">
-            <li><b>One review per user per movie,</b> enforced by a unique key in the database. This keeps the average rating fair.</li>
-            <li><b>PUT, not PATCH, for edits.</b> PUT replaces the review, so it's validated exactly like a new one.</li>
-            <li><b>The user id always comes from the verified token.</b> No route accepts a user id from the client, so nobody can act as someone else.</li>
-            <li><b>Models own the SQL.</b> Routes only deal with HTTP. The user model removes the password hash when converted to JSON, so it can never leak.</li>
-            <li><b>Cascading deletes</b> remove a user's or movie's reviews and watchlist rows instead of leaving orphans.</li>
-          </ul>
-        </section>
-        <section>
-          <h2>Security</h2>
-          <ul class="points">
-            <li>Passwords are hashed with bcrypt. Login gives the same error for an unknown email and a wrong password.</li>
-            <li>Every query uses placeholders, never string concatenation.</li>
-            <li>Changing someone else's review returns 403. Errors return a generic message, and details are only logged on the server.</li>
-            <li>The server refuses to start without a JWT secret.</li>
-          </ul>
-          <p>Next I would add rate limiting on login, an admin role for managing movies, pagination and refresh tokens.</p>
-        </section>
-      </div>
-      <nav class="case-nav" aria-label="More projects"></nav>
-    </article>
-
-    <article class="case" id="case-desktop-companion" data-case="desktop-companion" data-title="Desktop Companion" hidden>
-      <a class="back" href="#work"><span aria-hidden="true">←</span> All projects</a>
-      <header class="case-head">
-        <span class="label">Embedded · ESP32-S3</span>
-        <h1>Desktop Companion</h1>
-        <p class="case-lede">A small round AMOLED screen on my desk that shows live information from my PC, connected with a single USB-C cable.</p>
-        <dl class="case-facts">
-          <div><dt>Board</dt><dd>ESP32-S3, 1.32″ AMOLED</dd></div>
-          <div><dt>Firmware</dt><dd>ESP-IDF, LVGL 9, C++</dd></div>
-          <div><dt>Host</dt><dd>Python on Windows</dd></div>
-          <div><dt>Link</dt><dd>JSON lines over USB</dd></div>
-        </dl>
-      </header>
-      <div class="case-body">
-        <section>
-          <h2>What it shows</h2>
-          <ul class="points">
-            <li><b>System:</b> CPU and RAM use, temperatures and network speed.</li>
-            <li><b>Media:</b> what's playing in Spotify, a browser tab or any media app, with tap to play or pause.</li>
-            <li><b>GitHub:</b> the current branch and latest commit of a repo, its latest CI run and open pull requests.</li>
-            <li><b>Notifications:</b> planned, but blocked by a gap in the Windows library I use. The page fails gracefully while the rest keeps working.</li>
-          </ul>
-        </section>
-        <section>
-          <h2>How it works</h2>
-          <ol class="flow">
-            <li><b>Collect</b><span>A Python script on the PC reads system stats, media, and GitHub data.</span></li>
-            <li><b>Send</b><span>It streams the data to the board as JSON lines over serial.</span></li>
-            <li><b>Receive</b><span>The firmware reads the stream from the chip's native USB port.</span></li>
-            <li><b>Draw</b><span>LVGL renders swipeable pages on the round screen.</span></li>
-          </ol>
-          <p>The display and touch drivers come from the board maker's official example. The dashboard pages and the serial protocol are my own.</p>
-        </section>
-        <section>
-          <h2>Problems I solved</h2>
-          <ul class="points">
-            <li><b>Data never arrived.</b> The board's only USB-C port is the chip's built-in USB serial, not a separate UART chip. The firmware had to use that driver instead of the usual UART one before it received anything.</li>
-            <li><b>The wrong COM port.</b> If the board was unplugged for a moment, the host could latch onto the PC's built-in port and never try again. Now it only considers real USB devices and retries every 2 seconds.</li>
-            <li><b>A library that wouldn't install.</b> The Windows library only ships ready-made builds up to Python 3.12, so I pinned the host's environment to that version.</li>
-            <li><b>Always on.</b> A scheduled task starts the host hidden at logon, restarts it if it crashes and writes a log to check first when something looks wrong.</li>
-          </ul>
-        </section>
-      </div>
-      <nav class="case-nav" aria-label="More projects"></nav>
-    </article>
-
-  </div>
-
-  <footer>Charlie Thörnberg · Malmö</footer>
-</div>
-
-<script>
-(function () {
-  const svg = document.getElementById('board');
-  const NS = 'http://www.w3.org/2000/svg';
-  const order = [20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
-  const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
-  const pt = (r, a) => [r * Math.sin(a), -r * Math.cos(a)];
-  function wedge(r0, r1, a0, a1, fill) {
-    const [x0, y0] = pt(r1, a0), [x1, y1] = pt(r1, a1), [x2, y2] = pt(r0, a1), [x3, y3] = pt(r0, a0);
-    return el('path', { d: `M${x0} ${y0} A${r1} ${r1} 0 0 1 ${x1} ${y1} L${x2} ${y2} A${r0} ${r0} 0 0 0 ${x3} ${y3}Z`, fill, style: `fill:${fill}` });
-  }
-  svg.appendChild(el('circle', { r: 205, style: 'fill:var(--seg-a)' }));
-  const step = Math.PI * 2 / 20;
-  order.forEach((n, i) => {
-    const a0 = (i - 0.5) * step, a1 = (i + 0.5) * step, even = i % 2 === 0;
-    const seg = even ? 'var(--seg-a)' : 'var(--seg-b)';
-    const ring = even ? 'var(--ring-a)' : 'var(--ring-b)';
-    svg.appendChild(wedge(16, 99, a0, a1, seg));
-    svg.appendChild(wedge(99, 107, a0, a1, ring));
-    svg.appendChild(wedge(107, 162, a0, a1, seg));
-    svg.appendChild(wedge(162, 170, a0, a1, ring));
-    const [tx, ty] = pt(188, i * step);
-    const t = el('text', { x: tx, y: ty + 6, 'text-anchor': 'middle', style: 'fill:var(--seg-b);font:600 17px var(--font-mono)' });
-    t.textContent = n; svg.appendChild(t);
-  });
-  svg.appendChild(el('circle', { r: 16, style: 'fill:var(--ring-b)' }));
-  svg.appendChild(el('circle', { r: 6.4, style: 'fill:var(--ring-a)' }));
-
-  // three cameras, lines crossing at the tip (in treble 20 area)
-  const tip = [9, -103];
-  const cams = [[-228, -150, 'A'], [222, -60, 'B'], [-40, 232, 'C']];
-  const g = el('g', {});
-  cams.forEach(([cx, cy]) => {
-    const dx = tip[0] - cx, dy = tip[1] - cy, len = Math.hypot(dx, dy);
-    const ex = tip[0] + dx / len * 30, ey = tip[1] + dy / len * 30;
-    g.appendChild(el('line', { class: 'cam-line', x1: cx, y1: cy, x2: ex, y2: ey }));
-  });
-  svg.appendChild(g);
-  cams.forEach(([cx, cy, name]) => {
-    svg.appendChild(el('circle', { class: 'cam-dot', cx, cy, r: 7 }));
-    const t = el('text', { class: 'cam-text', x: cx + (cx < 0 ? 12 : -12), y: cy + (cy > 0 ? -12 : 22), 'text-anchor': cx < 0 ? 'start' : 'end' });
-    t.textContent = 'cam ' + name; svg.appendChild(t);
-  });
-  svg.appendChild(el('circle', { class: 'tip', cx: tip[0], cy: tip[1], r: 7 }));
-
-  const btn = document.getElementById('copy-email');
-  const email = document.getElementById('email');
-  btn.addEventListener('click', () => {
-    const done = () => { btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy'; }, 1800); };
-    const fallback = () => {
-      const r = document.createRange(); r.selectNodeContents(email);
-      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      btn.textContent = 'Selected, press Ctrl+C';
-    };
-    try { navigator.clipboard.writeText(email.textContent).then(done, fallback); } catch (e) { fallback(); }
-  });
-
-  // project pages: route on the hash
-  const home = document.getElementById('home');
-  const casesBox = document.getElementById('cases');
-  const cases = Array.from(document.querySelectorAll('.case'));
-  const ids = cases.map(c => c.dataset.case);
-  const baseTitle = document.title;
-  cases.forEach((c, i) => {
-    const prev = cases[(i - 1 + cases.length) % cases.length], next = cases[(i + 1) % cases.length];
-    c.querySelector('.case-nav').innerHTML =
-      `<a href="#${prev.dataset.case}"><span class="label">← Previous</span><b>${prev.dataset.title}</b></a>` +
-      `<a href="#${next.dataset.case}"><span class="label">Next →</span><b>${next.dataset.title}</b></a>`;
-  });
-  let wasCase = false;
-  function route() {
-    const id = decodeURIComponent(location.hash.slice(1));
-    const i = ids.indexOf(id);
-    if (i >= 0) {
-      home.hidden = true; casesBox.hidden = false;
-      cases.forEach((c, k) => { c.hidden = k !== i; });
-      document.title = cases[i].dataset.title + ' · ' + baseTitle;
-      window.scrollTo(0, 0);
-      const h = cases[i].querySelector('h1'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
-      wasCase = true;
-    } else {
-      casesBox.hidden = true; home.hidden = false;
-      document.title = baseTitle;
-      const target = id && document.getElementById(id);
-      if (target) target.scrollIntoView();
-      else if (wasCase) window.scrollTo(0, 0);
-      wasCase = false;
-    }
-  }
-  window.addEventListener('hashchange', route);
-  route();
-})();
-</script>
-
 </body>
 </html>

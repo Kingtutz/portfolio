@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Design tokens
+   Every colour and font on the site comes from here.
+   Light theme is the default; dark theme follows the visitor's system setting.
+   ========================================================================== */
+
+:root {
+  /* Colours */
+  --bg: #eef1f3;
+  --surface: #f8fafb;
+  --fg: #16212b;
+  --muted: #56636f;
+  --line: #cfd6dc;
+  --accent: #b8621a;
+  --accent-soft: #f3e2d2;
+
+  /* Dartboard illustration */
+  --seg-a: #1d2a35;
+  --seg-b: #dfe5e9;
+  --ring-a: #a8452f;
+  --ring-b: #3f7a5a;
+
+  /* Fonts */
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  /* Layout */
+  --max-width: 1080px;
+  --gutter: 16px;
+  --radius: 6px;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f151b;
+    --surface: #151e26;
+    --fg: #dde5eb;
+    --muted: #94a2ae;
+    --line: #2a3742;
+    --accent: #eb9a52;
+    --accent-soft: #33261a;
+    --seg-a: #0a0f14;
+    --seg-b: #b9c3ca;
+    --ring-a: #c25a42;
+    --ring-b: #4f9670;
+    color-scheme: dark;
+  }
+}
+
+/* Lets the page be forced into dark mode with <html data-theme="dark"> */
+:root[data-theme="dark"] {
+  --bg: #0f151b;
+  --surface: #151e26;
+  --fg: #dde5eb;
+  --muted: #94a2ae;
+  --line: #2a3742;
+  --accent: #eb9a52;
+  --accent-soft: #33261a;
+  --seg-a: #0a0f14;
+  --seg-b: #b9c3ca;
+  --ring-a: #c25a42;
+  --ring-b: #4f9670;
+  color-scheme: dark;
+}
