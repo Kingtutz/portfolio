@@ -127,11 +127,21 @@ code {
 }
 
 .site-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: var(--fg);
   text-decoration: none;
   font-family: var(--font-mono);
   font-size: 0.95rem;
   font-weight: 500;
+}
+
+/* The CT monogram, the same file as the favicon */
+.site-logo {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 7px;
 }
 
 .site-nav {
