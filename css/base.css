@@ -135,6 +135,9 @@ code {
   font-family: var(--font-mono);
   font-size: 0.95rem;
   font-weight: 500;
+  /* Trim the line box to the capital letters so the name centres on the logo */
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
 }
 
 /* The CT monogram, the same file as the favicon */
