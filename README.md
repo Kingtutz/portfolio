@@ -9,7 +9,9 @@ from the `main` branch.
 
 ```
 index.html          All page content: home view and one <article> per project
-favicon.svg
+favicon.svg         CT monogram logo (favicon.ico is the fallback for older browsers)
+site.webmanifest    App name and icons for "Add to home screen"
+icons/              PNG versions of the logo for phones and app icons
 css/
   tokens.css        Colours, fonts and sizes, with the dark theme
   base.css          Reset, typography, header, footer and shared components
