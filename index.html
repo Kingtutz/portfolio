@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Charlie Thörnberg Portfolio</title>
-  <meta name="description" content="Charlie Thörnberg is a developer in Malmö building web apps, data tools and hardware projects. Open to junior roles and freelance work.">
+  <meta name="description" content="Charlie Thörnberg is a developer in Malmö building web apps, data tools and computer vision. Open to junior roles and freelance work.">
   <meta name="theme-color" content="#eef1f3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f151b" media="(prefers-color-scheme: dark)">
 
@@ -60,8 +60,8 @@
             <h1 class="hero-title">I build software that has to work in the <em>real world</em>.</h1>
             <p class="hero-lede">A camera that scores darts to the millimetre. A family calendar that runs our TV. A trading bot that backtests before it touches money. A webshop with 49 tests behind its checkout. I like projects where the hard part is getting the details right.</p>
             <div class="facts">
-              <div class="fact"><b>7</b><span>projects shipped</span></div>
-              <div class="fact"><b>4</b><span>languages: JS/TS, Python, SQL, C++</span></div>
+              <div class="fact"><b>6</b><span>projects shipped</span></div>
+              <div class="fact"><b>3</b><span>languages: JS/TS, Python, SQL</span></div>
               <div class="fact"><b>1.2&nbsp;mm</b><span>DartEye median error</span></div>
             </div>
           </div>
@@ -83,7 +83,7 @@
               </dl>
             </div>
             <div class="bio">
-              <p>I'm Charlie Thörnberg, a developer based in Malmö. I study at Grit Academy and build projects on the side that range from web apps to computer vision and embedded hardware.</p>
+              <p>I'm Charlie Thörnberg, a developer based in Malmö. I study at Grit Academy and build projects on the side that range from web apps and APIs to computer vision.</p>
               <p>I also work as a sous chef at Quan. A busy kitchen teaches you to plan ahead, stay calm under pressure and check every plate before it leaves the pass. I bring the same habits to code: plan the structure, test it properly and get the details right.</p>
               <p>I'm looking for a junior developer role, and I take on freelance projects.</p>
             </div>
@@ -246,28 +246,6 @@
                 <div><dt>Rating scale</dt><dd>1–10</dd></div>
               </dl>
             </article>
-
-            <article class="project">
-              <div>
-                <h3 class="project-title"><a class="project-link" href="#desktop-companion">Desktop Companion</a></h3>
-                <p class="label project-kind">Embedded · ESP32-S3</p>
-              </div>
-              <div class="project-desc">
-                <p>A round AMOLED display on my desk, driven by my PC over one USB-C cable. Swipe between system stats, now playing (with tap to pause), and the latest commit and CI status of a GitHub repo.</p>
-                <p>The firmware is ESP-IDF with LVGL v9; a Python host streams JSON lines over the chip's native USB serial. It starts hidden at logon and reconnects on its own when the board is unplugged.</p>
-                <div class="chips">
-                  <span class="chip">C++</span><span class="chip">ESP-IDF</span><span class="chip">LVGL 9</span>
-                  <span class="chip">Python</span><span class="chip">Serial protocol</span>
-                </div>
-                <a class="more" href="#desktop-companion">Read the full story <span aria-hidden="true">→</span></a>
-              </div>
-              <dl class="spec">
-                <div><dt>Display</dt><dd>1.32″ round AMOLED</dd></div>
-                <div><dt>Working pages</dt><dd>3</dd></div>
-                <div><dt>Link</dt><dd>USB Serial/JTAG</dd></div>
-                <div><dt>Reconnect</dt><dd>every 2 s</dd></div>
-              </dl>
-            </article>
           </div>
         </section>
 
@@ -287,8 +265,8 @@
               <p>pandas and numpy, backtesting and parameter sweeps, matplotlib, broker APIs (Alpaca, IBKR), scheduled jobs on Windows.</p>
             </div>
             <div>
-              <h3>Hardware &amp; testing</h3>
-              <p>ESP-IDF, LVGL, serial protocols, computer vision in the browser. Vitest, React Testing Library and pytest.</p>
+              <h3>Vision &amp; testing</h3>
+              <p>Computer vision in the browser with Canvas and camera input, WebRTC between devices. Vitest, React Testing Library and pytest.</p>
             </div>
           </div>
         </section>
@@ -744,52 +722,6 @@
                 <li>The server refuses to start without a JWT secret.</li>
               </ul>
               <p>Next I would add rate limiting on login, an admin role for managing movies, pagination and refresh tokens.</p>
-            </section>
-          </div>
-          <nav class="case-nav" aria-label="More projects"></nav>
-        </article>
-
-        <article class="case" id="case-desktop-companion" data-case="desktop-companion" data-title="Desktop Companion" hidden>
-          <a class="back" href="#work"><span aria-hidden="true">←</span> All projects</a>
-          <header class="case-head">
-            <span class="label">Embedded · ESP32-S3</span>
-            <h1>Desktop Companion</h1>
-            <p class="case-lede">A small round AMOLED screen on my desk that shows live information from my PC, connected with a single USB-C cable.</p>
-            <dl class="case-facts">
-              <div><dt>Board</dt><dd>ESP32-S3, 1.32″ AMOLED</dd></div>
-              <div><dt>Firmware</dt><dd>ESP-IDF, LVGL 9, C++</dd></div>
-              <div><dt>Host</dt><dd>Python on Windows</dd></div>
-              <div><dt>Link</dt><dd>JSON lines over USB</dd></div>
-            </dl>
-          </header>
-          <div class="case-body">
-            <section>
-              <h2>What it shows</h2>
-              <ul class="points">
-                <li><b>System:</b> CPU and RAM use, temperatures and network speed.</li>
-                <li><b>Media:</b> what's playing in Spotify, a browser tab or any media app, with tap to play or pause.</li>
-                <li><b>GitHub:</b> the current branch and latest commit of a repo, its latest CI run and open pull requests.</li>
-                <li><b>Notifications:</b> planned, but blocked by a gap in the Windows library I use. The page fails gracefully while the rest keeps working.</li>
-              </ul>
-            </section>
-            <section>
-              <h2>How it works</h2>
-              <ol class="flow">
-                <li><b>Collect</b><span>A Python script on the PC reads system stats, media, and GitHub data.</span></li>
-                <li><b>Send</b><span>It streams the data to the board as JSON lines over serial.</span></li>
-                <li><b>Receive</b><span>The firmware reads the stream from the chip's native USB port.</span></li>
-                <li><b>Draw</b><span>LVGL renders swipeable pages on the round screen.</span></li>
-              </ol>
-              <p>The display and touch drivers come from the board maker's official example. The dashboard pages and the serial protocol are my own.</p>
-            </section>
-            <section>
-              <h2>Problems I solved</h2>
-              <ul class="points">
-                <li><b>Data never arrived.</b> The board's only USB-C port is the chip's built-in USB serial, not a separate UART chip. The firmware had to use that driver instead of the usual UART one before it received anything.</li>
-                <li><b>The wrong COM port.</b> If the board was unplugged for a moment, the host could latch onto the PC's built-in port and never try again. Now it only considers real USB devices and retries every 2 seconds.</li>
-                <li><b>A library that wouldn't install.</b> The Windows library only ships ready-made builds up to Python 3.12, so I pinned the host's environment to that version.</li>
-                <li><b>Always on.</b> A scheduled task starts the host hidden at logon, restarts it if it crashes and writes a log to check first when something looks wrong.</li>
-              </ul>
             </section>
           </div>
           <nav class="case-nav" aria-label="More projects"></nav>
