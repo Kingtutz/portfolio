@@ -347,6 +347,26 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); color: var
     <div class="rows">
       <article class="row">
         <div>
+          <h3><a class="case-link" href="#mist">Mist</a></h3>
+          <p class="label kind">Website · Cocktail bar</p>
+        </div>
+        <div class="desc">
+          <p>A moody one-page site for a cocktail bar: hero, intro, a weekly tasting event, tabbed drinks menu, opening hours and booking. Staff can edit the menu themselves from a password-protected admin page, and the public page refreshes the moment they save.</p>
+          <div class="chips">
+            <span class="chip">Next.js</span><span class="chip">Server Actions</span><span class="chip">TypeScript</span>
+            <span class="chip">httpOnly sessions</span>
+          </div>
+          <a class="more" href="#mist">Read the full story <span aria-hidden="true">→</span></a>
+        </div>
+        <dl class="spec">
+          <div><dt>Menu tabs</dt><dd>editable</dd></div>
+          <div><dt>Admin session</dt><dd>30 days</dd></div>
+          <div><dt>Cache</dt><dd>tag-revalidated</dd></div>
+        </dl>
+      </article>
+
+      <article class="row">
+        <div>
           <h3><a class="case-link" href="#family-calendar">Family Calendar</a></h3>
           <p class="label kind">Home app · Python + Chromecast</p>
         </div>
@@ -432,26 +452,6 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); color: var
           <div><dt>Tables</dt><dd>4</dd></div>
           <div><dt>Status codes handled</dt><dd>8</dd></div>
           <div><dt>Rating scale</dt><dd>1–10</dd></div>
-        </dl>
-      </article>
-
-      <article class="row">
-        <div>
-          <h3><a class="case-link" href="#mist">Mist</a></h3>
-          <p class="label kind">Website · Cocktail bar</p>
-        </div>
-        <div class="desc">
-          <p>A moody one-page site for a cocktail bar: hero, intro, a weekly tasting event, tabbed drinks menu, opening hours and booking. Staff can edit the menu themselves from a password-protected admin page, and the public page refreshes the moment they save.</p>
-          <div class="chips">
-            <span class="chip">Next.js</span><span class="chip">Server Actions</span><span class="chip">TypeScript</span>
-            <span class="chip">httpOnly sessions</span>
-          </div>
-          <a class="more" href="#mist">Read the full story <span aria-hidden="true">→</span></a>
-        </div>
-        <dl class="spec">
-          <div><dt>Menu tabs</dt><dd>editable</dd></div>
-          <div><dt>Admin session</dt><dd>30 days</dd></div>
-          <div><dt>Cache</dt><dd>tag-revalidated</dd></div>
         </dl>
       </article>
 
@@ -612,6 +612,50 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); color: var
             <li><b>A built-in simulator.</b> It renders a board and throws virtual darts from three angles, so I can test detection, alignment and fusion without a board or cameras.</li>
             <li><b>Phones send positions, not video.</b> That keeps the connection light enough for home Wi-Fi.</li>
             <li><b>New games are one entry.</b> Adding a mode to a single list makes it show up in the game picker automatically.</li>
+          </ul>
+        </section>
+      </div>
+      <nav class="case-nav" aria-label="More projects"></nav>
+    </article>
+
+    <article class="case" id="case-mist" data-case="mist" data-title="Mist" hidden>
+      <a class="back" href="#work"><span aria-hidden="true">←</span> All projects</a>
+      <header class="case-head">
+        <span class="label">Website · Cocktail bar</span>
+        <h1>Mist</h1>
+        <p class="case-lede">A one-page website for a cocktail bar, with a menu the staff can edit themselves.</p>
+        <dl class="case-facts">
+          <div><dt>Framework</dt><dd>Next.js</dd></div>
+          <div><dt>Language</dt><dd>TypeScript</dd></div>
+          <div><dt>Admin</dt><dd>Password login</dd></div>
+          <div><dt>Content</dt><dd>One editable file</dd></div>
+        </dl>
+      </header>
+      <figure class="shot">
+        <img src="img/mist.jpg" width="1440" height="830" alt="Mist home page with the vertical MIST logo over a drifting green fog" loading="lazy">
+        <figcaption>The opening screen, with the logo over a slow, drifting fog.</figcaption>
+      </figure>
+      <div class="case-body">
+        <section>
+          <h2>The site</h2>
+          <p>A dark, moody page that matches a cocktail bar: a hero, a short intro, a weekly tasting evening with a four-drink menu, a tabbed drinks menu with signatures and classics, opening hours and booking. All the text lives in one file, so it's easy to change without touching the layout.</p>
+        </section>
+        <section>
+          <h2>Editing the menu</h2>
+          <ol class="flow">
+            <li><b>Log in</b><span>Staff open the admin page and enter the password.</span></li>
+            <li><b>Session</b><span>The server sets a secure, httpOnly cookie that lasts 30 days.</span></li>
+            <li><b>Edit</b><span>They add, change or remove drinks, sections and prices in a menu editor.</span></li>
+            <li><b>Save</b><span>A Server Action checks the session, cleans the input and saves the menu.</span></li>
+            <li><b>Go live</b><span>The cached menu is refreshed straight away, so the public page shows the change.</span></li>
+          </ol>
+        </section>
+        <section>
+          <h2>Decisions I made</h2>
+          <ul class="points">
+            <li><b>Server Actions instead of a separate API.</b> Saving happens on the server, so the browser never decides what gets stored.</li>
+            <li><b>The password lives on the server.</b> If it isn't set, the admin page says so instead of letting anyone in.</li>
+            <li><b>Cached, but never stale.</b> The menu page is cached for speed and refreshed by tag only when staff save.</li>
           </ul>
         </section>
       </div>
@@ -908,50 +952,6 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); color: var
             <li>The server refuses to start without a JWT secret.</li>
           </ul>
           <p>Next I would add rate limiting on login, an admin role for managing movies, pagination and refresh tokens.</p>
-        </section>
-      </div>
-      <nav class="case-nav" aria-label="More projects"></nav>
-    </article>
-
-    <article class="case" id="case-mist" data-case="mist" data-title="Mist" hidden>
-      <a class="back" href="#work"><span aria-hidden="true">←</span> All projects</a>
-      <header class="case-head">
-        <span class="label">Website · Cocktail bar</span>
-        <h1>Mist</h1>
-        <p class="case-lede">A one-page website for a cocktail bar, with a menu the staff can edit themselves.</p>
-        <dl class="case-facts">
-          <div><dt>Framework</dt><dd>Next.js</dd></div>
-          <div><dt>Language</dt><dd>TypeScript</dd></div>
-          <div><dt>Admin</dt><dd>Password login</dd></div>
-          <div><dt>Content</dt><dd>One editable file</dd></div>
-        </dl>
-      </header>
-      <figure class="shot">
-        <img src="img/mist.jpg" width="1440" height="830" alt="Mist home page with the vertical MIST logo over a drifting green fog" loading="lazy">
-        <figcaption>The opening screen, with the logo over a slow, drifting fog.</figcaption>
-      </figure>
-      <div class="case-body">
-        <section>
-          <h2>The site</h2>
-          <p>A dark, moody page that matches a cocktail bar: a hero, a short intro, a weekly tasting evening with a four-drink menu, a tabbed drinks menu with signatures and classics, opening hours and booking. All the text lives in one file, so it's easy to change without touching the layout.</p>
-        </section>
-        <section>
-          <h2>Editing the menu</h2>
-          <ol class="flow">
-            <li><b>Log in</b><span>Staff open the admin page and enter the password.</span></li>
-            <li><b>Session</b><span>The server sets a secure, httpOnly cookie that lasts 30 days.</span></li>
-            <li><b>Edit</b><span>They add, change or remove drinks, sections and prices in a menu editor.</span></li>
-            <li><b>Save</b><span>A Server Action checks the session, cleans the input and saves the menu.</span></li>
-            <li><b>Go live</b><span>The cached menu is refreshed straight away, so the public page shows the change.</span></li>
-          </ol>
-        </section>
-        <section>
-          <h2>Decisions I made</h2>
-          <ul class="points">
-            <li><b>Server Actions instead of a separate API.</b> Saving happens on the server, so the browser never decides what gets stored.</li>
-            <li><b>The password lives on the server.</b> If it isn't set, the admin page says so instead of letting anyone in.</li>
-            <li><b>Cached, but never stale.</b> The menu page is cached for speed and refreshed by tag only when staff save.</li>
-          </ul>
         </section>
       </div>
       <nav class="case-nav" aria-label="More projects"></nav>
